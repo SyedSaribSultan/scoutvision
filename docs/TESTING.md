@@ -105,7 +105,7 @@ It waited for an exact still, decoded in 4K. The still is now the nearest keyfra
 | Sharing on a real Windows PC, and lighter copies made there | As above, and the maker there has never run |
 | A party of four people, or a whole film long | Only up to three friends with a small pretend film were tried |
 | **Linux on somebody's own computer:** decoding and lighter copies on a graphics card, real sound, NVIDIA's driver, a Wayland desktop with two screens | It ran on a virtual computer without a graphics card |
-| **The Linux packages for Intel and AMD** | Only the ARM ones were built and installed so far: on Ubuntu 22.04 and 24.04, Debian 12 and Fedora 45. The others come from `.github/workflows/linux.yml` |
+| The `.rpm` for Intel and AMD on Fedora | The Intel and AMD `.deb` was installed and played a film on fresh Ubuntu 22.04 and 24.04 computers at GitHub (`.github/workflows/linux.yml`). On Debian 12 and Fedora 45 only the ARM packages were tried |
 | Automatic quality on Linux | Its test makes a film with a Mac's video chip. The other sharing tests pass on Linux |
 | DTS:X, HLG, HDR10+, Dolby Vision 5, styled ASS subtitles | No test film |
 
