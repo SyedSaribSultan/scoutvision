@@ -157,10 +157,10 @@ mod format {
 type Raw = *mut c_void;
 
 macro_rules! functions {
-    ($($name:ident: fn($($arg:ty),*) $(-> $ret:ty)?;)*) => {
+    ($all:ident; $($name:ident: fn($($arg:ty),*) $(-> $ret:ty)?;)*) => {
         #[allow(non_snake_case)]
-        struct Functions { $($name: unsafe extern "C" fn($($arg),*) $(-> $ret)?,)* _library: Library }
-        impl Functions {
+        struct $all { $($name: unsafe extern "C" fn($($arg),*) $(-> $ret)?,)* _library: Library }
+        impl $all {
             unsafe fn from(library: Library) -> Result<Self, libloading::Error> {
                 $(let $name = *library.get(concat!(stringify!($name), "\0").as_bytes())?;)*
                 Ok(Self { $($name,)* _library: library })
@@ -169,7 +169,11 @@ macro_rules! functions {
     };
 }
 
+#[cfg(target_os = "linux")]
+pub(crate) use functions;
+
 functions! {
+    Functions;
     mpv_create: fn() -> Raw;
     mpv_initialize: fn(Raw) -> c_int;
     mpv_terminate_destroy: fn(Raw);
@@ -187,15 +191,18 @@ functions! {
     mpv_free_node_contents: fn(*mut RawNode);
 }
 
-/// SV_MPV names the library for checks. Otherwise it lies beside the app.
+/// SV_MPV names the library for checks. Otherwise it lies beside the app, or where a Linux package puts it.
+pub fn path() -> Result<PathBuf, String> {
+    let name = if cfg!(windows) { "libmpv-2.dll" } else if cfg!(target_os = "linux") { "libmpv.so.2" } else { "libmpv.2.dylib" };
+    // Always a full path: a bare name would make the system search other folders.
+    std::env::var_os("SV_MPV").map(PathBuf::from).or_else(|| scoutvision_core::brought(name)).ok_or(format!("{name} is missing. Install ScoutVision again."))
+}
+
 fn library() -> Result<&'static Functions, String> {
     static LIBRARY: OnceLock<Result<Functions, String>> = OnceLock::new();
     LIBRARY
         .get_or_init(|| {
-            let name = if cfg!(windows) { "libmpv-2.dll" } else { "libmpv.2.dylib" };
-            let beside = std::env::current_exe().ok().and_then(|app| Some(app.parent()?.join(name)));
-            // Always a full path: a bare name would make the system search other folders.
-            let path = std::env::var_os("SV_MPV").map(PathBuf::from).or(beside).ok_or("the app's folder is unknown")?;
+            let path = path()?;
             unsafe { Library::new(&path).and_then(|library| Functions::from(library)) }
                 .map_err(|error| format!("{} did not load: {error}", path.display()))
         })
@@ -227,7 +234,8 @@ impl Mpv {
             let (c_name, c_value) = (text(name), text(value));
             // An option of a newer or an older mpv is not worth failing for.
             let answer = unsafe { (f.mpv_set_option_string)(raw, c_name.as_ptr(), c_value.as_ptr()) };
-            if answer < 0 {
+            // Our mpv for Linux has no scripts at all, so there is nothing to switch off.
+            if answer < 0 && !["load-scripts", "ytdl", "osc"].contains(name) {
                 eprintln!("mpv does not take {name}={value}: {}", error_text(answer));
             }
         }
@@ -235,6 +243,11 @@ impl Mpv {
             0.. => Ok(mpv),
             error => Err(format!("mpv did not start: {}", error_text(error))),
         }
+    }
+
+    #[cfg(target_os = "linux")]
+    pub fn raw(&self) -> Raw {
+        self.raw
     }
 
     pub fn log(&self, level: &str) {

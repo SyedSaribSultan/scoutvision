@@ -1,0 +1,61 @@
+# Builds and checks the Linux packages on a real Intel computer. Started by hand: gh workflow run linux.yml
+name: Linux
+
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+env:
+  FOR_CHECKS: xvfb dbus-x11 openbox xdotool imagemagick jq ffmpeg libgl1-mesa-dri libglib2.0-bin
+
+jobs:
+  build:
+    # The oldest Ubuntu GitHub has. What is built there also runs on everything newer.
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24 }
+      - uses: actions/cache@v6
+        with:
+          path: |
+            app/target/linux-tools
+            app/target/maker
+          key: linux-${{ hashFiles('linux/get-tools.sh', 'app/maker/build.sh') }}
+      - uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cargo/registry
+            app/target/release
+          key: linux-rust-${{ hashFiles('app/Cargo.lock') }}
+      - name: Compilers and headers
+        run: |
+          linux/get-tools.sh --packages
+          sudo apt-get install -yq --no-install-recommends $FOR_CHECKS
+      - name: Build
+        run: linux/build.sh
+      - uses: actions/upload-artifact@v7
+        with: { name: packages, path: linux/package/*, if-no-files-found: error }
+      - name: Tests of the parts
+        run: cd app && cargo test --release -p scoutvision-core -p scoutvision-online -p scoutvision-engine-mpv --lib
+      - name: The engine, and the app from the build folder
+        run: checks/linux.sh
+
+  # As somebody would who downloads it: a computer that has none of the tools.
+  install:
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix: { os: [ubuntu-22.04, ubuntu-24.04] }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v7
+        with: { name: packages, path: packages }
+      - name: Install it and play a film
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -yq --no-install-recommends $FOR_CHECKS
+          sudo apt-get install -yq ./packages/*.deb
+          checks/linux.sh /usr/bin/scoutvision

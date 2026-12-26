@@ -1,6 +1,6 @@
 # ScoutVision
 
-A film player for the Mac that plays Dolby Vision, HDR and Atmos files the way Apple's own apps do. A version for Windows is built and waits for its first run on a real PC. It opens on a home with your films and where you left off. Phones and TVs may come later.
+A film player for the Mac that plays Dolby Vision, HDR and Atmos files the way Apple's own apps do. Versions for Windows and Linux are built and wait for their first run on a real PC. It opens on a home with your films and where you left off. Phones and TVs may come later.
 
 ## Status
 
@@ -9,7 +9,7 @@ A film player for the Mac that plays Dolby Vision, HDR and Atmos files the way A
 - **Previous and next, subtitles on by default:** 23 December 2026, version 0.3.0.
 - **Media keys for previous and next, Escape as the way back, instant tooltips:** 23 December 2026, version 0.4.0.
 - **Tags beside the title, a click on the film plays or pauses, long track names shortened:** 23 December 2026, version 0.5.0.
-- **The Windows version:** first built on 23 December 2026, now version 0.12.0 like the Mac. **Not yet run on Windows.**
+- **The Windows version:** first built on 23 December 2026, now the same version as the Mac. **Not yet run on Windows.**
 - **Subtitle looks, clear voices, night sound, pictures on the timeline, history, sleep timer:** 25 December 2026, version 0.7.0.
 - **Watching with friends, automatic quality, films from links and torrents:** built on 25 December 2026. Tested on one Mac. **Not yet run between two homes.**
 - **More folders and drives, posters, film pages, subtitles from the web:** built on 25 December 2026, version 0.8.0.
@@ -17,6 +17,7 @@ A film player for the Mac that plays Dolby Vision, HDR and Atmos files the way A
 - **Skip intro, and closing at once:** 26 December 2026, version 0.10.0.
 - **Hold for 2×:** 26 December 2026, version 0.11.0.
 - **Posters from the web taken out again:** 27 December 2026, version 0.12.0. The cards show a picture from the film, as before. Stories and cast stay.
+- **The Linux version:** 27 December 2026, version 0.13.0. Tested on Linux without a real screen or graphics card. **Not yet run on somebody's own computer.**
 
 There is no telemetry and no account. A film goes to a friend only when you invite them and let them in. [SHARING.md](docs/SHARING.md) says what sharing, links and torrents send out.
 
@@ -50,6 +51,19 @@ Press `?` in the app for every key.
 - **Dolby Vision** is shown as HDR10 there. No open player gets true Dolby Vision on Windows.
 - **Sound** is decoded by the app. Raw Dolby and DTS to a receiver is not built yet.
 
+## On Linux
+
+For Intel and AMD computers. The packages are on the [releases page](https://github.com/SyedSaribSultan/scoutvision/releases/latest).
+
+| Your Linux | File | Install it |
+|---|---|---|
+| Ubuntu 22.04 or newer, Mint 21 or newer, Debian 12 or newer | the `.deb` | `sudo apt install ./ScoutVision-*-linux-x64.deb` |
+| Fedora | the `.rpm` | `sudo dnf install ./ScoutVision-*-linux-x64.rpm` |
+
+- **HDR and Dolby Vision** are turned into ordinary colours there. The film plays on every screen, but never in HDR.
+- **The app uses X11**, also on a Wayland desktop, because Wayland does not let a window stay above others or choose its place.
+- **To build it,** run `linux/get-tools.sh` once and then `linux/build.sh`, on Ubuntu 22.04.
+
 ## The library
 
 - The library is the folder **`Movies & TV`** in your Downloads. ScoutVision makes it when it is missing.
@@ -72,8 +86,9 @@ Press `?` in the app for every key.
 | [app/online](app/online) | Stories, cast and subtitles from the web. Rust, no window code |
 | [app/maker](app/maker) | Builds the small ffmpeg that makes lighter copies of a film |
 | [app/engine-apple](app/engine-apple) | The video engine on Apple devices: a Swift layer over AetherEngine |
-| [app/engine-mpv](app/engine-mpv) | The video engine on Windows: Rust over libmpv |
+| [app/engine-mpv](app/engine-mpv) | The video engine on Windows and Linux: Rust over libmpv |
 | [windows](windows) | Building the Windows version on a Mac, what goes into its folder, and its check for a real PC |
+| [linux](linux) | Building the Linux version on Linux: libmpv, the packages, and the licences that go into them |
 | [checks](checks) | The automatic checks. [docs/TESTING.md](docs/TESTING.md) says how to run them |
 | [docs/CONTRACT.md](docs/CONTRACT.md) | The messages between interface, shell and engine |
 | [docs/SYSTEM-DESIGN.md](docs/SYSTEM-DESIGN.md) | The full design: parts, engines, library, build order, risks |
@@ -90,14 +105,15 @@ The build plan, the first proof and the research reports are working papers. The
 - **One shared core** in Rust for files, library and sync.
 - **One player contract**, with the best engine behind it on each device.
 - **Apple devices** use Apple's own Dolby Vision and Atmos through AetherEngine.
-- **Windows** uses mpv. Linux could too, but there is no Linux version.
+- **Windows and Linux** use mpv.
 
 ## Next
 
 1. The first run on a real Windows PC, with `windows/check.ps1` and by hand.
 2. The first party between two homes.
-3. More for the home screen, drawn in Figma section 12 and not built: My list, Pick for tonight.
+3. The first run on somebody's own Linux computer, with a graphics card.
+4. More for the home screen, drawn in Figma section 12 and not built: My list, Pick for tonight.
 
 ## Licence
 
-MIT, see [LICENSE](LICENSE). The engines and helper programs keep their own licences: AetherEngine on Apple devices, and on Windows libmpv, ffmpeg and the Vulkan loader, whose texts are in [windows/licences](windows/licences).
+MIT, see [LICENSE](LICENSE). The engines and helper programs keep their own licences: AetherEngine on Apple devices, and elsewhere libmpv and ffmpeg with what they are built from. The texts are in [windows/licences](windows/licences) and [linux/licences](linux/licences).

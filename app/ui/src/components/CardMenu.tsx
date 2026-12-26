@@ -1,5 +1,5 @@
 import { useActions, useCardMenu, useUi } from '../hooks'
-import { fileManager } from '../platform'
+import { showInFolder } from '../platform'
 import { IconButton } from './IconButton'
 import { Menu } from './Menu'
 
@@ -15,7 +15,7 @@ export function CardMenu() {
       {row('About this film', () => openAbout(film.path, film.title))}
       {row('Watch together', () => askToStart(film.path, film.title))}
       {row(film.watched ? 'Mark as not watched' : 'Mark as watched', () => markWatched(film.path, !film.watched))}
-      {row(`Show in ${fileManager}`, () => showFilm(film.path))}
+      {row(showInFolder, () => showFilm(film.path))}
     </Menu>
   )
 }

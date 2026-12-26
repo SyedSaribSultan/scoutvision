@@ -10,8 +10,8 @@ use tauri::{AppHandle, WebviewWindow};
 
 use crate::{log, player};
 
-// The functions below come from the Swift library on a Mac, from this crate on Windows, or from stub.rs.
-#[cfg(all(windows, not(feature = "stub-engine")))]
+// The functions below come from the Swift library on a Mac, from this crate elsewhere, or from stub.rs.
+#[cfg(all(not(target_os = "macos"), not(feature = "stub-engine")))]
 use scoutvision_engine_mpv as _;
 
 extern "C" {
@@ -45,6 +45,10 @@ pub fn attach(app: &AppHandle, window: &WebviewWindow) -> Result<(), String> {
     let window = window.ns_window().map_err(|e| e.to_string())?;
     #[cfg(windows)]
     let window = window.hwnd().map_err(|e| e.to_string())?.0;
+    #[cfg(target_os = "linux")]
+    let kept = window.gtk_window().map_err(|e| e.to_string())?;
+    #[cfg(target_os = "linux")]
+    let window = gtk::glib::object::ObjectType::as_ptr(&kept).cast();
     take(unsafe { sv_attach(window, on_event) }).map_or(Ok(()), Err)
 }
 

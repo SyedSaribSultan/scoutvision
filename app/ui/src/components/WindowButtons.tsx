@@ -8,7 +8,7 @@ const glyphs = {
   close: <path d="m0.5 0.5 9 9m0-9-9 9" />,
 } satisfies Record<string, ReactNode>
 
-/** Minimise, maximise and close, for Windows. On a Mac the system draws its own. */
+/** Minimise, maximise and close, for Windows and Linux. On a Mac the system draws its own. */
 export function WindowButtons() {
   const { pressWindowButton } = useActions()
   const maximized = useUi((ui) => ui.maximized)

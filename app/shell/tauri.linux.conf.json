@@ -1,0 +1,44 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "scoutvision",
+  "bundle": {
+    "active": true,
+    "targets": ["deb", "rpm"],
+    "publisher": "ScoutVision contributors",
+    "homepage": "https://github.com/SyedSaribSultan/scoutvision",
+    "license": "MIT",
+    "category": "Video",
+    "shortDescription": "A film player for your own files",
+    "longDescription": "A film player with a home screen for your library, and watching together with friends.",
+    "icon": ["icons/icon.png"],
+    "linux": {
+      "deb": {
+        "section": "video",
+        "desktopTemplate": "../../linux/scoutvision.desktop",
+        "depends": [
+          "libva2", "libva-drm2", "libdrm2", "libegl1", "libgl1", "libasound2", "libpulse0", "libfontconfig1",
+          "libfreetype6", "libharfbuzz0b", "libfribidi0", "zlib1g", "libstdc++6", "xdg-utils"
+        ],
+        "files": {
+          "/usr/lib/scoutvision/libmpv.so.2": "../target/linux-tools/mpv/libmpv.so.2",
+          "/usr/lib/scoutvision/ffmpeg": "../target/maker/linux/ffmpeg",
+          "/usr/share/doc/scoutvision": "../target/linux-tools/licences"
+        }
+      },
+      "rpm": {
+        "desktopTemplate": "../../linux/scoutvision.desktop",
+        "depends": [
+          "libva.so.2()(64bit)", "libva-drm.so.2()(64bit)", "libdrm.so.2()(64bit)", "libEGL.so.1()(64bit)", "libGL.so.1()(64bit)",
+          "libasound.so.2()(64bit)", "libpulse.so.0()(64bit)", "libfontconfig.so.1()(64bit)", "libfreetype.so.6()(64bit)",
+          "libharfbuzz.so.0()(64bit)", "libfribidi.so.0()(64bit)", "libz.so.1()(64bit)", "libstdc++.so.6()(64bit)",
+          "libwebkit2gtk-4.1.so.0()(64bit)", "libgtk-3.so.0()(64bit)", "xdg-utils"
+        ],
+        "files": {
+          "/usr/lib/scoutvision/libmpv.so.2": "../target/linux-tools/mpv/libmpv.so.2",
+          "/usr/lib/scoutvision/ffmpeg": "../target/maker/linux/ffmpeg",
+          "/usr/share/doc/scoutvision": "../target/linux-tools/licences"
+        }
+      }
+    }
+  }
+}

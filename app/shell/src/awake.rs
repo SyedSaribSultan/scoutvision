@@ -3,13 +3,14 @@
 /// Awake for as long as this exists.
 pub struct Awake(#[allow(dead_code)] Inner);
 
-#[cfg(target_os = "macos")]
-type Inner = Option<Caffeinate>;
-#[cfg(target_os = "macos")]
-struct Caffeinate(std::process::Child);
+#[cfg(unix)]
+type Inner = Option<Helper>;
+/// A tool the system brings. The computer stays awake while it runs.
+#[cfg(unix)]
+struct Helper(std::process::Child);
 
-#[cfg(target_os = "macos")]
-impl Drop for Caffeinate {
+#[cfg(unix)]
+impl Drop for Helper {
     fn drop(&mut self) {
         let _ = self.0.kill();
         let _ = self.0.wait();
@@ -18,9 +19,21 @@ impl Drop for Caffeinate {
 
 #[cfg(target_os = "macos")]
 pub fn keep() -> Awake {
-    // macOS brings this tool. With -w it also ends when the app does, however that happens.
-    let started = std::process::Command::new("/usr/bin/caffeinate").args(["-i", "-w", &std::process::id().to_string()]).spawn();
-    Awake(started.inspect_err(|error| eprintln!("the computer may go to sleep: {error}")).ok().map(Caffeinate))
+    // With -w it also ends when the app does, however that happens.
+    run(std::process::Command::new("/usr/bin/caffeinate").args(["-i", "-w", &std::process::id().to_string()]))
+}
+
+#[cfg(target_os = "linux")]
+pub fn keep() -> Awake {
+    // `tail` ends when the app does, however that happens, and systemd-inhibit ends with it.
+    let watch = format!("--pid={}", std::process::id());
+    let why = ["--what=sleep", "--who=ScoutVision", "--why=A film is on its way", "tail", "-f", &watch, "/dev/null"];
+    run(std::process::Command::new("systemd-inhibit").args(why))
+}
+
+#[cfg(unix)]
+fn run(tool: &mut std::process::Command) -> Awake {
+    Awake(tool.spawn().inspect_err(|error| eprintln!("the computer may go to sleep: {error}")).ok().map(Helper))
 }
 
 #[cfg(windows)]

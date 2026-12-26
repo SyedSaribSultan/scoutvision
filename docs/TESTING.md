@@ -13,6 +13,7 @@ Every check runs silent. None of them changes your films or the app's own data. 
 | `checks/ui-render/run.sh <picture folder>` | Every state at three window sizes: page errors, overflow, clipped text, elements outside the window. Leaves the pictures to look at | 30 s |
 | `checks/shell.sh` | The real app with a pretend engine: opening, saving places, restarting, errors, the recent list, marking by hand, history, sound settings, the library, the small window, closing | 20 s |
 | `checks/engine-mpv.sh FILM...` | The Windows engine on a Mac, on real films, without a picture | 1 min for three films |
+| `checks/linux.sh` | On Linux, on a pretend screen: the engine alone, then the real app. The film seen through the page the right way up, resizing, the small window, the desktop's media panel, closing | 1 min |
 | `windows/check.ps1 -App <folder> -Film <film>` | On a Windows PC: the app starts, a film opens and can be seen through the interface, resizing, pausing, closing. Leaves pictures and the log | 1 min |
 | `checks/engine/run.sh` | The real engine on five films from Downloads, three at a time | 4 min |
 | `cd app && cargo test -p scoutvision-share` | Three friends getting one film, closing and going on, watching while it arrives, staying in step, strangers, automatic quality on a held line, web links, torrents. Pretend homes, a pretend site and a pretend torrent, all inside this Mac. Needs `app/maker/build.sh mac` once | 1 to 2 min |
@@ -103,7 +104,9 @@ It waited for an exact still, decoded in 4K. The still is now the nearest keyfra
 | **A party between two homes**, and the slow relay when no direct link is possible | It needs a second home. All sharing checks ran on one Mac |
 | Sharing on a real Windows PC, and lighter copies made there | As above, and the maker there has never run |
 | A party of four people, or a whole film long | Only up to three friends with a small pretend film were tried |
-| The library on Linux | There is no Linux version |
+| **Linux on somebody's own computer:** decoding and lighter copies on a graphics card, real sound, NVIDIA's driver, a Wayland desktop with two screens | It ran on a virtual computer without a graphics card |
+| **The Linux packages for Intel and AMD** | Only the ARM ones were built and installed so far: on Ubuntu 22.04 and 24.04, Debian 12 and Fedora 45. The others come from `.github/workflows/linux.yml` |
+| Automatic quality on Linux | Its test makes a film with a Mac's video chip. The other sharing tests pass on Linux |
 | DTS:X, HLG, HDR10+, Dolby Vision 5, styled ASS subtitles | No test film |
 
 ## Faults found by the checks on 25 December 2026, and mended

@@ -1,12 +1,13 @@
 #!/bin/zsh
-# Builds the small ffmpeg that makes the lighter copies of a film for friends on a weak line, for the Mac and for Windows.
+# Builds the small ffmpeg that makes the lighter copies of a film for friends on a weak line, for the Mac, Windows and Linux.
 # It reads almost everything and writes only what app/share needs. LGPL, nothing is installed.
 #
 #   app/maker/build.sh mac         app/target/maker/mac/ffmpeg
 #   app/maker/build.sh windows     app/target/maker/windows/ffmpeg.exe     needs windows/get-tools.sh first
+#   app/maker/build.sh linux       app/target/maker/linux/ffmpeg           on Linux itself, after linux/get-tools.sh --packages
 set -e
 APP=${0:A:h:h}; FOR=$1; OUT=$APP/target/maker/$FOR; DL=$APP/target/maker/dl
-[ "$FOR" = mac ] || [ "$FOR" = windows ] || { echo "For which system? mac or windows"; exit 1; }
+[[ "$FOR" == (mac|windows|linux) ]] || { echo "For which system? mac, windows or linux"; exit 1; }
 STAMP=$(shasum -a 256 $0 | cut -c1-16)
 [ "$(cat $OUT/stamp 2>/dev/null)" = $STAMP ] && exit 0
 mkdir -p $OUT $DL
@@ -27,6 +28,14 @@ common=(--disable-autodetect --disable-doc --disable-debug --disable-ffplay --di
 if [ $FOR = mac ]; then
   own=(--enable-videotoolbox --enable-encoder=hevc_videotoolbox,h264_videotoolbox --enable-filter=scale_vt
     --extra-cflags=-mmacosx-version-min=14.4 --extra-ldflags=-mmacosx-version-min=14.4)
+  PROGRAM=ffmpeg
+elif [ $FOR = linux ]; then
+  # Intel and AMD chips are reached through libva, NVIDIA's through its own driver.
+  get eab9d02d461035a4baded23d4f2e2834e5b17934820b79cea45baaf0c85383eb https://github.com/FFmpeg/nv-codec-headers/releases/download/n13.0.19.1/nv-codec-headers-13.0.19.1.tar.gz
+  mkdir -p $WORK/nv; tar xzf $DL/nv-codec-headers-*.tar.gz -C $WORK/nv --strip-components 1
+  make -s -C $WORK/nv PREFIX=$WORK/own install; export PKG_CONFIG_PATH=$WORK/own/lib/pkgconfig
+  own=(--enable-vaapi --enable-libdrm --enable-ffnvcodec --enable-nvenc --enable-nvdec --enable-cuvid
+    --enable-encoder=hevc_vaapi,h264_vaapi,hevc_nvenc,h264_nvenc --enable-filter=scale_vaapi,hwupload)
   PROGRAM=ffmpeg
 else
   TOOLS=$APP/target/windows-tools; export PATH=$TOOLS/llvm/bin:$PATH
@@ -54,7 +63,7 @@ case "$*" in *--version*) echo 1.0; exit 0;; *--exists*ffnvcodec*|*--cflags*ffnv
 fi
 cd $WORK
 ./configure $common $own >$OUT/build.log 2>&1 || { tail -5 $OUT/build.log; cat ffbuild/config.log | tail -20; exit 1; }
-make -j$(sysctl -n hw.ncpu) $PROGRAM >>$OUT/build.log 2>&1 || { grep -m5 -B2 -A5 error: $OUT/build.log; exit 1; }
+make -j$(getconf _NPROCESSORS_ONLN) $PROGRAM >>$OUT/build.log 2>&1 || { grep -m5 -B2 -A5 error: $OUT/build.log; exit 1; }
 cp $PROGRAM $OUT/; cp COPYING.LGPLv2.1 $OUT/ffmpeg-licence.txt
 echo $STAMP >$OUT/stamp
 ls -la $OUT/$PROGRAM

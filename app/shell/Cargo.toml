@@ -1,6 +1,6 @@
 [package]
 name = "scoutvision"
-version = "0.12.0"
+version = "0.13.0"
 edition = "2021"
 description = "The ScoutVision app: window, files, commands and events around the player engine"
 
@@ -32,7 +32,13 @@ objc2-app-kit = "0.3"
 objc2-foundation = "0.3"
 objc2-quartz-core = { version = "0.3", default-features = false, features = ["std", "CATransaction"] }
 
-[target.'cfg(windows)'.dependencies]
+[target.'cfg(not(target_os = "macos"))'.dependencies]
 scoutvision-engine-mpv = { path = "../engine-mpv" }
 tauri-plugin-single-instance = "2"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+gtk = "0.19"
+rfd = { version = "0.18", default-features = false, features = ["gtk3"] }
+
+[target.'cfg(windows)'.dependencies]
 windows-sys = { version = "0.61", features = ["Win32_System_Power"] }

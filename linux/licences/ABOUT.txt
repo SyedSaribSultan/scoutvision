@@ -1,0 +1,22 @@
+ScoutVision for Linux uses these works of others.
+
+libmpv.so.2       mpv 0.42.0 with FFmpeg 9.1, libplacebo 7.387.0, libass 0.17.5, dav1d 1.6.0, uchardet 0.0.8,
+                  libdrm 2.4.134 and libdisplay-info 0.2.0 inside, under the LGPL 2.1 or later and licences that
+                  go with it. Built without the GPL parts by linux/get-tools.sh, which holds every setting and
+                  the address and checksum of every source.
+                  Source: https://github.com/mpv-player/mpv/tree/v0.42.0
+                  It is a file of its own: put another build of libmpv in its place if you like.
+ffmpeg            FFmpeg 9.1, under the LGPL 2.1 or later. See LGPL-2.1.txt. It makes the lighter
+                  copies of a film for friends on a weak line. Built without the GPL parts by
+                  app/maker/build.sh, which holds every setting.
+                  Source: https://ffmpeg.org/releases/ffmpeg-9.1.tar.xz
+                  It is a program of its own: put another build in its place if you like.
+                  Built with nv-codec-headers 13.0.19.1 by NVIDIA, MIT.
+iroh              The links between friends. MIT or Apache 2.0.
+librqbit          Torrents. Apache 2.0.
+Tauri and the other Rust crates  MIT or Apache 2.0, a few MPL 2.0. The list is in rust-crates.txt.
+React             MIT.
+Lucide icons      ISC.
+Inter typeface    SIL Open Font License 1.1.
+
+WebKitGTK, GTK, libva and the rest come from your own system, under their licences.

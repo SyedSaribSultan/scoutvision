@@ -104,10 +104,9 @@ pub fn start(app: &AppHandle, data: &Path) {
     tauri::async_runtime::spawn(async move { keep_in_step(&handle).await });
 }
 
-/// The ffmpeg that makes lighter copies lies beside the program. Without it, films go out as they are.
+/// The ffmpeg that makes lighter copies. Without it, films go out as they are.
 fn maker() -> Option<PathBuf> {
-    let beside = std::env::current_exe().ok()?.with_file_name(format!("ffmpeg{}", std::env::consts::EXE_SUFFIX));
-    beside.is_file().then_some(beside)
+    scoutvision_core::brought(&format!("ffmpeg{}", std::env::consts::EXE_SUFFIX))
 }
 
 /// The longest that quitting waits for the goodbyes.

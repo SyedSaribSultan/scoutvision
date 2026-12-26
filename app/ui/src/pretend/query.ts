@@ -33,7 +33,7 @@
 //   notice=    any short text
 //   fast=      1 while something is held down
 //   volume=    0 to 1        muted=1      speed=1.5      fullscreen=1      small=1
-//   system=    windows: with its window buttons and key names. maximized=1 goes with it
+//   system=    windows or linux: with window buttons and other key names. maximized=1 goes with it
 //   backdrop=  still, dark, bright, none: what stands in for the video
 //   first-torrent  torrents were not explained yet
 //   share=     a party or films on their way, by the names in sharing.ts

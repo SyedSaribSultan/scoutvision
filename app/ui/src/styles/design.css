@@ -71,7 +71,7 @@ kbd {
 .time { font: var(--small-strong); font-variant-numeric: tabular-nums; }
 .time-left { color: var(--text-secondary); }
 
-/* The window buttons of Windows, where Windows has them. The bars leave them room: three times 46, and 12 between. */
+/* The window buttons on Windows and Linux, at the top right. The bars leave them room: three times 46, and 12 between. */
 
 .window-buttons { position: absolute; z-index: 5; top: 0; right: 0; display: flex; transition: opacity var(--calm); }
 .window-button { display: grid; width: 46px; height: 32px; place-items: center; color: var(--text-primary); transition: background-color var(--quick); }
@@ -79,8 +79,8 @@ kbd {
 .window-button:active { background: var(--fill-pressed); }
 .window-button[data-button='close']:hover { background: #c42b1c; }
 .window-button[data-button='close']:active { background: #b22a1e; }
-[data-system='windows'] :is(.title-bar, .top-bar) { padding-right: 150px; padding-left: 18px; }
-[data-system='windows'] [data-fullscreen='true'] :is(.title-bar, .top-bar) { padding-right: var(--space-24); }
+[data-window-buttons='page'] :is(.title-bar, .top-bar) { padding-right: 150px; padding-left: 18px; }
+[data-window-buttons='page'] [data-fullscreen='true'] :is(.title-bar, .top-bar) { padding-right: var(--space-24); }
 
 /* The small window: the film, and four things over it while the pointer moves. */
 

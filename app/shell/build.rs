@@ -1,5 +1,5 @@
 // Links the engine library. Build it first: `swift build -c release` in ../engine-apple.
-// On Windows the engine is app/engine-mpv, an ordinary crate, and libmpv is loaded when the app starts.
+// On Windows and Linux the engine is app/engine-mpv, an ordinary crate, and libmpv is loaded when the app starts.
 // With the `stub-engine` feature there is nothing to link: src/stub.rs supplies the same functions.
 fn main() {
     let for_mac = std::env::var("CARGO_CFG_TARGET_OS").is_ok_and(|system| system == "macos");

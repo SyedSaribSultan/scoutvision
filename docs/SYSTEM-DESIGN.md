@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Approved on 22 December 2026. The Mac player, the library, film pages, sharing and subtitles from the web are built. There is no Linux, phone or TV version. The Windows version is built and not yet run on a real PC. The [README](../README.md) has the current state. |
+| **Status** | Approved on 22 December 2026. The Mac player, the library, film pages, sharing and subtitles from the web are built. The Windows and Linux versions are built and not yet run on a real PC. There is no phone or TV version. The [README](../README.md) has the current state. |
 | **Written** | 22 December 2026 |
 | **Name** | ScoutVision. The folder keeps its first name, `media-player`. |
 | **Evidence** | Four research reports. Every fact below traces to one of them. They are working papers and not part of the public copy. |
@@ -116,6 +116,9 @@ So the app has **one interface, one shared core, and one "player contract"**. Be
 - **What it is:** libmpv, built under the LGPL licence, called directly from Rust.
 - **Built on 23 December 2026** in `app/engine-mpv`, cross-compiled on the Mac by `windows/build.sh`. Not yet run on a real PC.
 - **Windows:** mpv draws into its own child surface under the interface. Windows HDR switches on automatically. Hardware decoding is on.
+- **Linux, since 27 December 2026:** neither X11 nor Wayland has a place for a film under a page one can see through. So mpv opens no window there. It paints through its OpenGL interface into a surface that GTK draws first, and GTK lays the page over it, in one window. The media panel, the media keys and keeping the screen on are asked of the desktop over D-Bus, because mpv only does that for a window of its own.
+- **No HDR on Linux:** that OpenGL surface has ordinary colours, so mpv maps HDR and Dolby Vision down to them. HDR would need a Wayland window that mpv owns, and that has no place under the page.
+- **Packages, not an AppImage:** an AppImage would bring its own copy of the page's engine, and those often stay blank with a newer graphics driver. A `.deb` and an `.rpm` use the system's own.
 - **Audio:** mpv decodes to 5.1 or 7.1. Raw Dolby and DTS through HDMI to a receiver is planned, not built.
 - **On Mac:** added only if a file turns up that the Apple engine cannot play.
 
@@ -281,6 +284,7 @@ On 22 December 2026 you said to go with what is recommended. These are the recom
 |---|---|---|
 | **Start phase 0** | Yes. Proof A is built and passes | It was the one unproven part of the design |
 | **Private or public** | Private and personal | No signing cost, no Dolby licensing question. It can be opened up later |
+| **Linux** | Built on 27 December 2026, as packages for Ubuntu, Mint, Debian and Fedora | For you and for friends who use it |
 | **Devices after Mac and Windows** | Android TV and Android phone first, then iPhone and iPad, then Apple TV | Tauri with Media3 is already proven on Android. Apple TV needs its own interface, so it comes last |
 | **The name** | ScoutVision | Chosen on 22 December 2026 |
 | **Order of the next features** | Comfort and memory, a proper home, links, watching together | Chosen on 25 December 2026 |

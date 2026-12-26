@@ -5,3 +5,4 @@ dist/
 .DS_Store
 app/shell/gen/
 windows/package/
+linux/package/

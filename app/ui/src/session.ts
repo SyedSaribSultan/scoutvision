@@ -5,7 +5,7 @@ import type { Command, PlayerEvent, Share } from './contract'
 import { createControls, type Controls } from './controls'
 import { createCountdown } from './countdown'
 import { watchCues, type VisibleCues } from './cues'
-import { isWindows } from './platform'
+import { isMac } from './platform'
 import { createPreviews, type Previews } from './previews'
 import { createSeeker } from './seek'
 import { clock } from './format'
@@ -203,7 +203,7 @@ export function createSession({ client, ui: startUi, frozen }: Connection): Sess
       stops.push(() => window.removeEventListener('keydown', onKey), () => window.removeEventListener('mousemove', onMouse))
 
       stops.push(await client.onFullscreen((fullscreen) => ui.set({ fullscreen })))
-      if (isWindows) stops.push(await client.onMaximized((maximized) => ui.set({ maximized })))
+      if (!isMac) stops.push(await client.onMaximized((maximized) => ui.set({ maximized })))
       stops.push(await client.onFileDrag((drag) => {
         if (drag.type === 'enter') actions.dragOver(drag.paths)
         else if (drag.type === 'leave') actions.dragLeave()

@@ -20,7 +20,7 @@ mod words;
 #[cfg(feature = "stub-engine")]
 mod stub;
 #[cfg_attr(target_os = "macos", path = "window_mac.rs")]
-#[cfg_attr(windows, path = "window_windows.rs")]
+#[cfg_attr(not(target_os = "macos"), path = "window_frameless.rs")]
 mod window;
 
 use std::path::{Path, PathBuf};
@@ -33,6 +33,9 @@ fn data_folder() -> PathBuf {
     std::env::var_os("SV_DATA").map(PathBuf::from).unwrap_or_else(|| {
         if cfg!(windows) {
             PathBuf::from(std::env::var_os("LOCALAPPDATA").unwrap_or_default()).join("ScoutVision")
+        } else if cfg!(target_os = "linux") {
+            let shared = std::env::var_os("XDG_DATA_HOME").map(PathBuf::from).filter(|path| path.is_absolute());
+            shared.unwrap_or_else(|| std::env::home_dir().unwrap_or_default().join(".local/share")).join("scoutvision")
         } else {
             std::env::home_dir().unwrap_or_default().join("Library/Application Support/ScoutVision")
         }
@@ -45,8 +48,8 @@ fn film_argument() -> Option<PathBuf> {
     std::path::absolute(path).ok()
 }
 
-/// On Windows a film opened from the Explorer starts the app once more. That one hands the film to the first and ends.
-#[cfg(windows)]
+/// On Windows and Linux a film opened from its folder starts the app once more. That one hands the film to the first and ends.
+#[cfg(not(target_os = "macos"))]
 fn only_once(builder: tauri::Builder<tauri::Wry>) -> tauri::Builder<tauri::Wry> {
     // Checks run beside the app someone has open.
     if std::env::var_os("SV_DATA").is_some() {
@@ -63,8 +66,8 @@ fn only_once(builder: tauri::Builder<tauri::Wry>) -> tauri::Builder<tauri::Wry> 
     }))
 }
 
-/// Without its engine or its window there is no app. On Windows nobody would see why.
-#[cfg(windows)]
+/// Without its engine or its window there is no app. Outside a Mac nobody would see why.
+#[cfg(not(target_os = "macos"))]
 fn explain(error: &str) {
     rfd::MessageDialog::new().set_level(rfd::MessageLevel::Error).set_title("ScoutVision could not start").set_description(error).show();
 }
@@ -80,6 +83,8 @@ fn open_store(data: &Path) -> Store {
 }
 
 fn main() {
+    #[cfg(target_os = "linux")]
+    window::choose_screen();
     let data = data_folder();
     let film = film_argument();
     let store = open_store(&data);
@@ -91,10 +96,10 @@ fn main() {
         .activate_ignoring_other_apps(!window::in_background())
         .menu(menu::build)
         .on_menu_event(|app, event| menu::chosen(app, event.id().as_ref()));
-    #[cfg(windows)]
+    #[cfg(not(target_os = "macos"))]
     let builder = only_once(builder);
 
-    #[cfg_attr(windows, allow(unused_mut))]
+    #[cfg_attr(not(target_os = "macos"), allow(unused_mut))]
     let mut app = builder
         .manage(player::Player::new(store))
         .manage(words::Words::new(&data))
@@ -111,7 +116,7 @@ fn main() {
             details::start(handle, &data);
             together::start(handle, &data);
             let window = window::create(handle)?;
-            #[cfg(windows)]
+            #[cfg(not(target_os = "macos"))]
             engine::attach(handle, &window).inspect_err(|error| explain(error))?;
             #[cfg(target_os = "macos")]
             engine::attach(handle, &window)?;

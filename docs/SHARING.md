@@ -32,7 +32,7 @@ The rest of this page is the design from before building. Where the two differ, 
 
 | In the design | In the app |
 |---|---|
-| The lighter copies come from each engine | One small ffmpeg 9.1 beside the program, on Mac and Windows |
+| The lighter copies come from each engine | One small ffmpeg 9.1 that comes with the program, on Mac, Windows and Linux |
 | Sound in every language, as its own stream | One stereo track inside the picture's parts: the one the host picked |
 | A step with sound only | Not built. 240 is the lightest |
 | Disc subtitles go as small pictures | Not sent with lighter copies. Text subtitles are |
@@ -45,6 +45,7 @@ The rest of this page is the design from before building. Where the two differ, 
 
 - **A party has four people at most:** the host and three friends.
 - **No lighter copies** for films in Dolby Vision profile 5, or without sound. Friends then get the film itself.
+- **On Linux** lighter copies need a video chip that can write H.264 or HEVC: Intel, AMD or NVIDIA. Without one, films go out as they are.
 - **HDR on Windows** needs a graphics card that can write 10-bit HEVC. Without one, there are no lighter copies of an HDR film.
 - **Switching quality** between the film itself and a lighter copy can put the subtitle choice back to the usual rule.
 

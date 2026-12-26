@@ -76,7 +76,7 @@ export interface Client {
   /** `shape` is the film's width divided by its height. */
   setSmall(on: boolean, shape: number): Promise<void>
   startWindowDrag(): Promise<void>
-  /** For the window buttons the page draws on Windows. */
+  /** For the window buttons the page draws on Windows and Linux. */
   pressWindowButton(button: WindowButton): Promise<void>
   /** Reports the state now, then every change. */
   onMaximized(listener: (on: boolean) => void): Promise<Stop>

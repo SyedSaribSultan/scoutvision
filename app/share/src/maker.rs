@@ -53,7 +53,24 @@ pub fn ways(_is_hdr: bool) -> Vec<Way> {
     ]
 }
 
-#[cfg(not(target_os = "macos"))]
+#[cfg(target_os = "linux")]
+pub fn ways(is_hdr: bool) -> Vec<Way> {
+    // Intel and AMD: everything stays on the video chip, in 8 or 10 bits, as the film has them.
+    const CHIP: &[&str] = &["-hwaccel", "vaapi", "-hwaccel_output_format", "vaapi"];
+    const NVIDIA: &[&str] = &["-hwaccel", "cuda"];
+    let nvidia = |write| Way { read: NVIDIA, scale: "scale", format: Some(if is_hdr { "p010le" } else { "nv12" }), write };
+    let mut ways = vec![
+        Way { read: CHIP, scale: "scale_vaapi", format: None, write: &["-c:v", "hevc_vaapi", "-rc_mode", "VBR", "-tag:v", "hev1"] },
+        nvidia(&["-c:v", "hevc_nvenc", "-preset", "p3", "-rc", "vbr", "-tag:v", "hev1"]),
+    ];
+    if !is_hdr {
+        ways.push(Way { read: CHIP, scale: "scale_vaapi", format: None, write: &["-c:v", "h264_vaapi", "-rc_mode", "VBR"] });
+        ways.push(nvidia(&["-c:v", "h264_nvenc", "-preset", "p3", "-rc", "vbr"]));
+    }
+    ways
+}
+
+#[cfg(windows)]
 pub fn ways(is_hdr: bool) -> Vec<Way> {
     const READ: &[&str] = &["-hwaccel", "d3d11va"];
     let hevc = |write| Way { read: READ, scale: "scale", format: Some(if is_hdr { "p010le" } else { "nv12" }), write };

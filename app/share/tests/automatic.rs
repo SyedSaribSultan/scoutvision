@@ -1,5 +1,6 @@
 //! Automatic quality from end to end inside this computer: a real film, the real maker, real links, held to a fixed upload.
-//! Needs app/maker/build.sh mac.
+//! Needs app/maker/build.sh mac. Only on a Mac, because its video chip makes the test film.
+#![cfg(target_os = "macos")]
 
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
@@ -12,8 +13,7 @@ use tokio::io::{AsyncReadExt, AsyncWriteExt};
 const SECONDS: u32 = 60;
 
 fn tool() -> PathBuf {
-    let system = if cfg!(windows) { "windows/ffmpeg.exe" } else { "mac/ffmpeg" };
-    Path::new(env!("CARGO_MANIFEST_DIR")).join("../target/maker").join(system)
+    Path::new(env!("CARGO_MANIFEST_DIR")).join("../target/maker/mac/ffmpeg")
 }
 
 struct Home {

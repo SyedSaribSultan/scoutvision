@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=ScoutVision
+Comment=A film player for your own files
+Exec=scoutvision %f
+Icon=scoutvision
+Terminal=false
+Categories=AudioVideo;Video;Player;
+StartupWMClass=scoutvision
+MimeType=video/x-matroska;video/mp4;video/x-m4v;video/quicktime;video/webm;video/x-msvideo;video/vnd.avi;video/mp2t;video/mpeg;video/x-ms-wmv;

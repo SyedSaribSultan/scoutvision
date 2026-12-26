@@ -163,13 +163,12 @@ impl Player {
         let number = |number: Option<i64>, otherwise: &str| number.map_or(otherwise.to_owned(), |number| number.to_string());
         let audio = request.audio_id.and_then(|id| self.facts.as_ref()?.audio_number(id));
         let subtitle = request.subtitle_id.and_then(|id| self.facts.as_ref()?.subtitle_number(id));
-        let title = request.subtitle.as_ref().map_or(request.title.clone(), |subtitle| format!("{} · {subtitle}", request.title));
         let options = vec![
             ("start".to_owned(), Node::from(format!("{:.3}", request.start_position.max(0.0)))),
             ("aid".to_owned(), number(audio, "auto").into()),
             ("sid".to_owned(), number(subtitle, "no").into()),
             ("secondary-sid".to_owned(), "no".into()),
-            ("force-media-title".to_owned(), title.into()),
+            ("force-media-title".to_owned(), film_title(&request).into()),
         ];
         self.mpv.send(Node::Map(vec![
             ("name".into(), "loadfile".into()),
@@ -385,7 +384,18 @@ impl Player {
         self.refresh();
     }
 
-    fn key(&mut self, word: &str) {
+    #[cfg(target_os = "linux")]
+    pub fn showing(&self) -> crate::desktop::Showing {
+        crate::desktop::Showing {
+            title: self.film.as_ref().map(|film| film_title(film)),
+            state: Some(self.now.state),
+            duration: self.now.duration,
+            previous: self.keys.0,
+            next: self.keys.1,
+        }
+    }
+
+    pub fn key(&mut self, word: &str) {
         if self.film.is_none() {
             return;
         }
@@ -685,6 +695,10 @@ fn is_lossless(track: &AudioTrack) -> bool {
     ["truehd", "mlp", "flac", "alac"].contains(&track.codec.as_str())
         || track.codec.starts_with("pcm_")
         || track.codec == "dts" && track.profile.as_ref().is_some_and(|profile| profile.contains("MA"))
+}
+
+fn film_title(film: &EngineOpen) -> String {
+    film.subtitle.as_ref().map_or(film.title.clone(), |subtitle| format!("{} · {subtitle}", film.title))
 }
 
 fn file_name(path: &str) -> String {

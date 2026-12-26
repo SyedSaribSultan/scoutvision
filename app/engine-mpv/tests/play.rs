@@ -1,25 +1,28 @@
-//! Plays films through the C functions alone, without a picture and without a sound, on a Mac.
-//! checks/engine-mpv.sh starts it: play <folder for pictures> <film>...
+//! Plays films through the C functions alone, without a picture and without a sound, on a Mac or on Linux.
+//! checks/engine-mpv.sh and checks/linux.sh start it: play <folder for pictures> <film>...
 
-#[cfg(not(target_os = "macos"))]
+#[cfg(windows)]
 fn main() {
-    println!("skipped: this check runs on a Mac");
+    println!("skipped: this check runs on a Mac or on Linux");
 }
 
-#[cfg(target_os = "macos")]
+#[cfg(unix)]
 fn main() {
     check::main();
 }
 
-#[cfg(target_os = "macos")]
+#[cfg(unix)]
 mod check {
-    use std::ffi::{c_char, c_void, CStr, CString};
+    #[cfg(target_os = "macos")]
+    use std::ffi::c_void;
+    use std::ffi::{c_char, CStr, CString};
     use std::sync::Mutex;
     use std::time::{Duration, Instant};
 
     use scoutvision_engine_mpv::*;
     use serde_json::{json, Value};
 
+    #[cfg(target_os = "macos")]
     #[link(name = "CoreFoundation", kind = "framework")]
     extern "C" {
         static kCFRunLoopDefaultMode: *const c_void;
@@ -75,7 +78,18 @@ mod check {
     fn run(seconds: f64) {
         let end = Instant::now() + Duration::from_secs_f64(seconds);
         while Instant::now() < end {
-            unsafe { CFRunLoopRunInMode(kCFRunLoopDefaultMode, 0.01, 1) };
+            turn();
+        }
+    }
+    /// Lets the main thread do what waits for it.
+    #[cfg(target_os = "macos")]
+    fn turn() {
+        unsafe { CFRunLoopRunInMode(kCFRunLoopDefaultMode, 0.01, 1) };
+    }
+    #[cfg(target_os = "linux")]
+    fn turn() {
+        if !gtk::glib::MainContext::default().iteration(false) {
+            std::thread::sleep(Duration::from_millis(2));
         }
     }
     fn wait(seconds: f64, done: impl Fn() -> bool) -> bool {

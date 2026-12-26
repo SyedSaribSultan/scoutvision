@@ -1,6 +1,8 @@
-//! The window on Windows: black, without the system's frame. The page draws the three buttons itself
+//! The window on Windows and Linux: black, without the system's frame. The page draws the three buttons itself
 //! (WindowButtons.tsx). It opens where it was left. The same functions as in window_mac.rs.
 
+#[cfg(target_os = "linux")]
+use std::path::Path;
 use std::path::PathBuf;
 use std::sync::Mutex;
 
@@ -10,6 +12,19 @@ use tauri::{AppHandle, Manager, PhysicalPosition, PhysicalSize, WebviewWindow, W
 /// SV_BACKGROUND=1, for checks: never take the keyboard.
 pub fn in_background() -> bool {
     std::env::var_os("SV_BACKGROUND").is_some()
+}
+
+/// Before anything of GTK is used.
+#[cfg(target_os = "linux")]
+pub fn choose_screen() {
+    // Wayland does not let a window say where it stands, or stay above others. The small window needs both, and every
+    // Wayland desktop also shows X11 windows. Where that is missing, Wayland has to do.
+    gtk::gdk::set_allowed_backends("x11,wayland");
+    // With NVIDIA's own driver the page stays white when it is handed over on the graphics chip.
+    if Path::new("/proc/driver/nvidia/version").exists() && std::env::var_os("WEBKIT_DISABLE_DMABUF_RENDERER").is_none() {
+        // Safe: this is the first thing the app does, on its only thread.
+        unsafe { std::env::set_var("WEBKIT_DISABLE_DMABUF_RENDERER", "1") };
+    }
 }
 
 #[derive(Clone, Copy)]

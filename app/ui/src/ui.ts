@@ -43,7 +43,7 @@ export interface Ui {
   fullscreen: boolean
   /** Only the film, in a small window above the other apps. */
   small: boolean
-  /** Only told on Windows, for its middle window button. */
+  /** Only told where the page draws the window buttons, for the middle one. */
   maximized: boolean
   /** The time under the finger while the timeline is dragged, in seconds. */
   scrub: number | null

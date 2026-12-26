@@ -22,6 +22,7 @@
 //! - **Store.** `Store` can move between threads but not be shared. Keep it in a `Mutex`.
 //! - **Blocking.** Everything here reads the disk directly. Nothing starts a thread.
 
+mod brought;
 pub mod contract;
 mod error;
 mod folder;
@@ -33,6 +34,7 @@ mod store;
 mod title;
 mod tracks;
 
+pub use brought::brought;
 pub use contract::*;
 pub use error::{Error, Result};
 pub use folder::{is_sample, natural_order, neighbours, subtitles_beside, with_kept, KEPT, SUBTITLES, VIDEO};

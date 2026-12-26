@@ -77,7 +77,15 @@ fn drive_of(path: &Path) -> Option<String> {
             Prefix::UNC(_, share) | Prefix::VerbatimUNC(_, share) => Some(share.to_string_lossy().into_owned()),
             _ => None,
         },
-        Component::RootDir if parts.next()?.as_os_str() == "Volumes" => Some(parts.next()?.as_os_str().to_string_lossy().into_owned()),
+        Component::RootDir => {
+            let names: Vec<_> = parts.map(|part| part.as_os_str().to_string_lossy()).collect();
+            let names: Vec<&str> = names.iter().map(|name| &**name).collect();
+            // A Mac, then the places Linux desktops use. `/media/you` is the viewer's own part of them.
+            match names[..] {
+                ["Volumes", drive, ..] | ["run", "media", _, drive, ..] | ["media", _, drive, ..] | ["mnt", drive, ..] => Some(drive.to_owned()),
+                _ => None,
+            }
+        }
         _ => None,
     }
 }
@@ -185,6 +193,10 @@ mod tests {
     fn drives() {
         assert_eq!(drive_of(Path::new("/Volumes/Red Drive/Films")).as_deref(), Some("Red Drive"));
         assert_eq!(drive_of(Path::new("/Users/you/Films")), None);
+        assert_eq!(drive_of(Path::new("/media/you/Red Drive/Films")).as_deref(), Some("Red Drive"));
+        assert_eq!(drive_of(Path::new("/run/media/you/Red Drive")).as_deref(), Some("Red Drive"));
+        assert_eq!(drive_of(Path::new("/mnt/nas/Films")).as_deref(), Some("nas"));
+        assert_eq!(drive_of(Path::new("/home/you/Films")), None);
         #[cfg(windows)]
         assert_eq!((drive_of(Path::new("E:\\Films")).as_deref(), drive_of(Path::new("C:\\Films"))), (Some("E:"), None));
     }

@@ -1,6 +1,6 @@
 [package]
 name = "scoutvision-core"
-version = "0.12.0"
+version = "0.13.0"
 edition = "2021"
 publish = false
 description = "ScoutVision without a window: contract types, track rules, film identity, store and folder logic"

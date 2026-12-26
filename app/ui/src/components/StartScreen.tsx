@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import type { RecentFilm } from '../contract'
 import { timeLeft } from '../format'
 import { useActions, useCardKeys, useCardMenu, useKeptScroll, useLibrary, useRowLength, useUi } from '../hooks'
-import { isWindows } from '../platform'
+import { isMac, isWindows } from '../platform'
 import { CardMenu, CardMenuButton } from './CardMenu'
 import { FilmCard, FolderCard } from './Cards'
 import { HistoryPage } from './HistoryPage'
@@ -45,8 +45,8 @@ function LibraryPart({ first }: { first: boolean }) {
   switch (view) {
     case 'waiting': return null
     case 'history': return <HistoryPage />
-    case 'denied': return isWindows ? (
-      <Message icon="circle-alert" title="ScoutVision cannot see your Downloads" text="Windows does not let it read the folder Movies & TV. Check who may open it, in the folder’s Properties under Security.">
+    case 'denied': return !isMac ? (
+      <Message icon="circle-alert" title="ScoutVision cannot see your Downloads" text={`${isWindows ? 'Windows does not let it' : 'It is not allowed to'} read the folder Movies & TV. Check who may open it, in the folder’s Properties under ${isWindows ? 'Security' : 'Permissions'}.`}>
         <button type="button" className="button button-main" onClick={refreshLibrary}>Try again</button>
       </Message>
     ) : (

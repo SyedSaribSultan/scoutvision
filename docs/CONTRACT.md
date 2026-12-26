@@ -97,9 +97,9 @@ Player events reach the interface on one Tauri channel named `player`, payload `
 
 The engine calls `onEvent` on the main thread. The text is only valid during the call.
 
-**Two engines export these functions.** `app/engine-apple` (Swift) on Apple devices and `app/engine-mpv` (Rust) on Windows. The differences:
+**Two engines export these functions.** `app/engine-apple` (Swift) on Apple devices and `app/engine-mpv` (Rust) on Windows and Linux. The differences:
 
-- `sv_attach` takes the window's `HWND` on Windows.
+- `sv_attach` takes the window's `HWND` on Windows and its `GtkWindow` on Linux.
 - Picture subtitles are drawn by mpv itself, so no such cues are sent.
 - Track ids are the stream's index in the file, on both. A saved choice of track means the same everywhere.
 

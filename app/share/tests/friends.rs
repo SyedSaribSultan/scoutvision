@@ -77,7 +77,7 @@ fn start(folder: &Path, network: Network, upload: Option<f64>) -> Share {
 
 /// Built by app/maker/build.sh.
 fn maker() -> PathBuf {
-    let system = if cfg!(windows) { "windows/ffmpeg.exe" } else { "mac/ffmpeg" };
+    let system = if cfg!(windows) { "windows/ffmpeg.exe" } else if cfg!(target_os = "linux") { "linux/ffmpeg" } else { "mac/ffmpeg" };
     Path::new(env!("CARGO_MANIFEST_DIR")).join("../target/maker").join(system)
 }
 

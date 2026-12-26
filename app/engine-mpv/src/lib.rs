@@ -1,14 +1,17 @@
-//! The player engine for Windows: libmpv behind the C functions of docs/CONTRACT.md.
+//! The player engine for Windows and Linux: libmpv behind the C functions of docs/CONTRACT.md.
 //!
 //! It also builds on a Mac, where it plays without a picture. That is for checks: see tests/play.rs.
 
 mod cues;
+#[cfg(target_os = "linux")]
+mod desktop;
 mod facts;
 mod mpv;
 mod player;
 mod still;
 #[cfg_attr(windows, path = "windows.rs")]
-#[cfg_attr(not(windows), path = "headless.rs")]
+#[cfg_attr(target_os = "linux", path = "linux.rs")]
+#[cfg_attr(target_os = "macos", path = "headless.rs")]
 mod system;
 
 use std::ffi::{c_char, c_void, CStr, CString};
@@ -43,6 +46,8 @@ fn with_player(work: impl FnOnce(&mut Player)) {
         let mut player = PLAYER.lock().unwrap();
         let Some((on_event, player)) = player.as_mut() else { return };
         work(player);
+        #[cfg(target_os = "linux")]
+        desktop::show(player.showing());
         (*on_event, std::mem::take(&mut player.out))
     };
     for event in events {
@@ -50,10 +55,21 @@ fn with_player(work: impl FnOnce(&mut Player)) {
     }
 }
 
+/// A press in the desktop's media panel.
+#[cfg(target_os = "linux")]
+fn media_key(word: &str) {
+    with_player(|player| player.key(word));
+}
+
+#[cfg(target_os = "linux")]
+fn position() -> Option<f64> {
+    PLAYER.lock().unwrap().as_ref().map(|(_, player)| player.snapshot().position)
+}
+
 /// Puts the picture under the web page of that window. Returns null, or an error text.
 ///
 /// # Safety
-/// `window` is the window's own handle, and this is its thread.
+/// `window` is the window's own handle, on Linux its GtkWindow, and this is its thread.
 #[no_mangle]
 pub unsafe extern "C" fn sv_attach(window: *mut c_void, on_event: OnEvent) -> *mut c_char {
     let mut kept = PLAYER.lock().unwrap();
@@ -66,7 +82,10 @@ pub unsafe extern "C" fn sv_attach(window: *mut c_void, on_event: OnEvent) -> *m
         if std::env::var("SV_MUTE").is_ok_and(|value| !value.is_empty() && value != "0") {
             options.push(("ao", "null"));
         }
-        Player::new(&options)
+        let player = Player::new(&options)?;
+        #[cfg(target_os = "linux")]
+        system::begin(player.mpv())?;
+        Ok(player)
     });
     match made {
         Ok(player) => {

@@ -5307,6 +5307,9 @@ checksum = "c4b9d4857b10297ffb0f64cae711e983a7aeaee561848d56d429d3858bd8ed93"
 dependencies = [
  "block2",
  "dispatch2",
+ "glib-sys",
+ "gobject-sys",
+ "gtk-sys",
  "js-sys",
  "libc",
  "log",
@@ -5576,10 +5579,11 @@ checksum = "94143f37725109f92c262ed2cf5e59bce7498c01bcc1502d7b9afe439a4e9f49"
 
 [[package]]
 name = "scoutvision"
-version = "0.12.0"
+version = "0.13.0"
 dependencies = [
  "arboard",
  "fontdb",
+ "gtk",
  "notify",
  "objc2",
  "objc2-app-kit",
@@ -5601,7 +5605,7 @@ dependencies = [
 
 [[package]]
 name = "scoutvision-core"
-version = "0.12.0"
+version = "0.13.0"
 dependencies = [
  "blake3",
  "isolang",
@@ -5614,8 +5618,9 @@ dependencies = [
 
 [[package]]
 name = "scoutvision-engine-mpv"
-version = "0.12.0"
+version = "0.13.0"
 dependencies = [
+ "gtk",
  "jpeg-encoder",
  "libloading",
  "scoutvision-core",
@@ -5626,7 +5631,7 @@ dependencies = [
 
 [[package]]
 name = "scoutvision-online"
-version = "0.12.0"
+version = "0.13.0"
 dependencies = [
  "chardetng",
  "encoding_rs",
@@ -5640,7 +5645,7 @@ dependencies = [
 
 [[package]]
 name = "scoutvision-share"
-version = "0.12.0"
+version = "0.13.0"
 dependencies = [
  "anyhow",
  "blake3",

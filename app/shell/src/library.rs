@@ -47,7 +47,8 @@ pub struct Shelf {
 pub fn start(app: &AppHandle) -> tauri::Result<()> {
     let folder = match std::env::var_os("SV_LIBRARY") {
         Some(folder) => folder.into(),
-        None => app.path().download_dir()?.join(LIBRARY),
+        // Some Linux desktops never say where it is.
+        None => app.path().download_dir().or_else(|_| app.path().home_dir().map(|home| home.join("Downloads")))?.join(LIBRARY),
     };
     let places = app.state::<Player>().store().places().unwrap_or_default();
     app.manage(Shelf {

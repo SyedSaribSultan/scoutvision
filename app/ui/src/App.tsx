@@ -20,7 +20,7 @@ import { TitleBar } from './components/TitleBar'
 import { Tooltip } from './components/Tooltip'
 import { WindowButtons } from './components/WindowButtons'
 import { useScreen, useSmall, useStage, useUi, useWindowButtons } from './hooks'
-import { isWindows } from './platform'
+import { isMac } from './platform'
 
 export function App() {
   const screen = useScreen()
@@ -40,7 +40,7 @@ export function App() {
       <PlacesDialog />
       <Notice />
       <DropOverlay />
-      {isWindows && !fullscreen && !small && <WindowButtons />}
+      {!isMac && !fullscreen && !small && <WindowButtons />}
       <Tooltip />
     </div>
   )
