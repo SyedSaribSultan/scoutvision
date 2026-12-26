@@ -1,0 +1,27 @@
+/* What the page needs to work, whatever it looks like. */
+
+/* The page is see-through. The video is a native view underneath it. */
+html, body, #root { height: 100%; margin: 0; background: transparent; }
+body { overflow: hidden; user-select: none; -webkit-user-select: none; cursor: default; }
+.app { position: fixed; inset: 0; }
+
+/* The mouse pointer hides together with the controls. */
+.app[data-screen='film'][data-controls='hidden'], .app[data-screen='film'][data-controls='hidden'] * { cursor: none; }
+[data-shown='false'] { opacity: 0; }
+
+/* Places that come from the logic: bars at the edges, menus above the bar, marks along the timeline. */
+.title-bar { position: absolute; top: 0; left: 0; right: 0; }
+.bar { position: absolute; bottom: 0; left: 0; right: 0; }
+.menu { position: absolute; bottom: calc(100% + 12px); width: max-content; max-width: calc(100vw - 24px); max-height: var(--menu-room); overflow: auto; box-sizing: border-box; display: flex; flex-direction: column; }
+.menu > * { flex: none; }
+/* Whatever a list holds, it takes at most seven rows and a half, and gives way to about three in a low window. */
+.menu > .menu-list { --row: 38px; flex: 0 1 auto; min-height: calc(min(var(--rows), 3) * var(--row) - 2px); max-height: calc(7.5 * var(--row)); overflow: hidden auto; }
+.menu[data-menu='film'] { position: fixed; z-index: 6; bottom: auto; }
+.timeline { position: relative; touch-action: none; }
+.stretch, .stretch-buffered, .stretch-played, .knob, .tip { position: absolute; }
+.stretch, .stretch-buffered, .stretch-played { top: 0; bottom: 0; }
+.stretch-buffered, .stretch-played { left: 0; }
+.tip { bottom: 100%; width: max-content; pointer-events: none; }
+
+/* For checks: a frozen page looks the same every time. */
+html[data-frozen] *, html[data-frozen] *::before, html[data-frozen] *::after { animation: none !important; transition: none !important; }

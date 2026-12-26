@@ -1,0 +1,30 @@
+[package]
+name = "scoutvision-share"
+version = "0.12.0"
+edition = "2021"
+publish = false
+description = "Sending films between friends: links, pieces, the local address for the player, and the party. No Tauri inside"
+
+[dependencies]
+anyhow = "1"
+blake3 = { version = "1", features = ["rayon", "serde"] }
+iroh = "1.7.0"
+librqbit = { version = "9.1.0", default-features = false, features = ["rust-tls"] }
+fs4 = "0.13"
+futures-util = "0.3"
+percent-encoding = "2"
+rand = "0.9"
+reqwest = { version = "0.13", default-features = false, features = ["rustls", "stream"] }
+scoutvision-core = { path = "../core" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["fs", "io-util", "macros", "net", "process", "rt-multi-thread", "sync", "time"] }
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_System_IO", "Win32_System_Ioctl"] }
+
+[dev-dependencies]
+tempfile = "3"

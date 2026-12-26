@@ -1,0 +1,19 @@
+[package]
+name = "scoutvision-online"
+version = "0.12.0"
+edition = "2021"
+publish = false
+description = "What the app may look up online, when the viewer allows it: film details and subtitles. No Tauri inside"
+
+[dependencies]
+chardetng = "1"
+encoding_rs = "0.8"
+reqwest = { version = "0.13", default-features = false, features = ["json", "query", "rustls"] }
+scoutvision-core = { path = "../core" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["time"] }
+
+[dev-dependencies]
+tempfile = "3"
+tokio = { version = "1", features = ["macros", "net", "io-util", "rt-multi-thread"] }

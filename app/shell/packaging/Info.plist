@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>CFBundleName</key><string>ScoutVision</string>
+  <key>CFBundleDisplayName</key><string>ScoutVision</string>
+  <key>CFBundleIdentifier</key><string>com.sarib.scoutvision</string>
+  <key>CFBundleExecutable</key><string>scoutvision</string>
+  <key>CFBundleIconFile</key><string>icon</string>
+  <key>CFBundlePackageType</key><string>APPL</string>
+  <key>CFBundleShortVersionString</key><string>0.12.0</string>
+  <key>CFBundleVersion</key><string>4</string>
+  <key>LSMinimumSystemVersion</key><string>14.4</string>
+  <key>LSApplicationCategoryType</key><string>public.app-category.video</string>
+  <key>NSHighResolutionCapable</key><true/>
+  <!-- Offered under "Open With", and never made the default by itself: that is what Alternate means. -->
+  <key>CFBundleDocumentTypes</key>
+  <array>
+    <dict>
+      <key>CFBundleTypeName</key><string>Video</string>
+      <key>CFBundleTypeRole</key><string>Viewer</string>
+      <key>LSHandlerRank</key><string>Alternate</string>
+      <key>CFBundleTypeExtensions</key>
+      <array>
+        <string>mkv</string><string>mp4</string><string>m4v</string><string>mov</string><string>webm</string>
+        <string>avi</string><string>ts</string><string>m2ts</string><string>mpg</string><string>wmv</string>
+      </array>
+    </dict>
+  </array>
+  <key>NSDownloadsFolderUsageDescription</key><string>To show your library, the folder Movies &amp; TV in Downloads, and to play the films there.</string>
+  <key>NSDesktopFolderUsageDescription</key><string>To play the films on your Desktop.</string>
+  <key>NSDocumentsFolderUsageDescription</key><string>To play the films in your Documents folder.</string>
+  <key>NSRemovableVolumesUsageDescription</key><string>To play the films on your external disks.</string>
+  <key>NSNetworkVolumesUsageDescription</key><string>To play the films on your network disks.</string>
+  <!-- The engine serves the film to Apple's player over a web address inside this computer. -->
+  <key>NSAppTransportSecurity</key><dict><key>NSAllowsLocalNetworking</key><true/></dict>
+</dict>
+</plist>

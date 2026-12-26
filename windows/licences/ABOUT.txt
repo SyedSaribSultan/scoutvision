@@ -1,0 +1,21 @@
+ScoutVision for Windows uses these works of others.
+
+libmpv-2.dll      mpv with FFmpeg, libplacebo, libass and others, under the LGPL 2.1 or later
+                  and licences that go with it. Built without the GPL parts by
+                  https://github.com/zhongfly/mpv-winbuild, release 2026-12-22-af4a2cd749.
+                  Source: https://github.com/mpv-player/mpv/tree/af4a2cd74959d5f734f3d772dae7362c661cf740
+                  It is a file of its own: put another build of libmpv in its place if you like.
+ffmpeg.exe        FFmpeg 9.1, under the LGPL 2.1 or later. See ffmpeg-licence.txt. It makes the
+                  lighter copies of a film for friends on a weak line. Built without the GPL parts
+                  by app/maker/build.sh, which holds every setting.
+                  Source: https://ffmpeg.org/releases/ffmpeg-9.1.tar.xz
+                  It is a program of its own: put another build in its place if you like.
+                  Built with nv-codec-headers 13.0.19.1 by NVIDIA and AMF headers 1.5.3 by AMD, both MIT.
+vulkan-1.dll      Vulkan loader 1.4.370.0 by the Khronos Group, Apache 2.0. See Vulkan-loader.txt.
+WebView2Loader.dll  Microsoft WebView2 loader, under Microsoft's BSD-style licence.
+iroh              The links between friends. MIT or Apache 2.0.
+librqbit          Torrents. Apache 2.0.
+Tauri and the other Rust crates  MIT or Apache 2.0, a few MPL 2.0. The list is in rust-crates.txt.
+React             MIT.
+Lucide icons      ISC.
+Inter typeface    SIL Open Font License 1.1.

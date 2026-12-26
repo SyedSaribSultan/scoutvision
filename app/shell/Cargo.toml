@@ -1,0 +1,38 @@
+[package]
+name = "scoutvision"
+version = "0.12.0"
+edition = "2021"
+description = "The ScoutVision app: window, files, commands and events around the player engine"
+
+[features]
+# Set by install.sh: the interface is packed into the binary instead of read from the dev server.
+custom-protocol = ["tauri/custom-protocol"]
+# A pretend engine in place of the Swift library, for checks and for work on the interface.
+stub-engine = []
+
+[build-dependencies]
+tauri-build = "2"
+
+[dependencies]
+arboard = { version = "3", default-features = false }
+fontdb = { version = "0.23", default-features = false, features = ["std", "fs", "memmap"] }
+notify = { version = "8", default-features = false, features = ["macos_fsevent"] }
+rfd = { version = "0.18", default-features = false }
+scoutvision-core = { path = "../core" }
+scoutvision-online = { path = "../online" }
+scoutvision-share = { path = "../share" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tauri = { version = "2", features = ["protocol-asset"] }
+tokio = { version = "1", features = ["sync", "time"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = "0.6"
+objc2-app-kit = "0.3"
+objc2-foundation = "0.3"
+objc2-quartz-core = { version = "0.3", default-features = false, features = ["std", "CATransaction"] }
+
+[target.'cfg(windows)'.dependencies]
+scoutvision-engine-mpv = { path = "../engine-mpv" }
+tauri-plugin-single-instance = "2"
+windows-sys = { version = "0.61", features = ["Win32_System_Power"] }

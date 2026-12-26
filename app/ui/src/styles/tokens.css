@@ -1,0 +1,73 @@
+/* The values of the "ScoutVision" variable collection in Figma, under the same names. Change both together. */
+@font-face {
+  font-family: 'Inter';
+  src: url('../fonts/inter-latin.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: block;
+}
+
+/* For subtitles. Loaded only when they are shown. */
+@font-face { font-family: 'Courier Sans'; src: url('../fonts/courier-sans.woff2') format('woff2'); }
+@font-face { font-family: 'Courier Sans'; src: url('../fonts/courier-sans-bold.woff2') format('woff2'); font-weight: 700; }
+@font-face { font-family: 'Courier Sans'; src: url('../fonts/courier-sans-italic.woff2') format('woff2'); font-style: italic; }
+@font-face { font-family: 'Courier Prime'; src: url('../fonts/courier-prime.woff2') format('woff2'); }
+@font-face { font-family: 'Courier Prime'; src: url('../fonts/courier-prime-bold.woff2') format('woff2'); font-weight: 700; }
+@font-face { font-family: 'Courier Prime'; src: url('../fonts/courier-prime-italic.woff2') format('woff2'); font-style: italic; }
+@font-face { font-family: 'Atkinson Hyperlegible'; src: url('../fonts/atkinson.woff2') format('woff2'); }
+@font-face { font-family: 'Atkinson Hyperlegible'; src: url('../fonts/atkinson-bold.woff2') format('woff2'); font-weight: 700; }
+@font-face { font-family: 'Atkinson Hyperlegible'; src: url('../fonts/atkinson-italic.woff2') format('woff2'); font-style: italic; }
+
+:root {
+  color-scheme: dark;
+
+  --surface-window: #0a0a0b;
+  --surface-panel: #151517;
+  --surface-raised: #1f1f23;
+
+  --fill-hover: rgb(255 255 255 / 7%);
+  --fill-pressed: rgb(255 255 255 / 12%);
+  --fill-track: rgb(255 255 255 / 22%);
+  --fill-buffered: rgb(255 255 255 / 38%);
+
+  --line-soft: rgb(255 255 255 / 8%);
+  --line-strong: rgb(255 255 255 / 16%);
+
+  --text-primary: #f4f4f5;
+  --text-secondary: #a9a9b2;
+  --text-tertiary: #85858f;
+  --text-on-light: #0a0a0b;
+
+  /* Projector light: the played part, what is chosen, and keyboard focus. Nothing else. */
+  --accent: #f0b45c;
+  --error: #ff8475;
+
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-48: 48px;
+  --space-64: 64px;
+
+  --radius-4: 4px;
+  --radius-6: 6px;
+  --radius-8: 8px;
+  --radius-12: 12px;
+  --radius-16: 16px;
+  --radius-full: 999px;
+
+  --title: 600 28px/36px Inter, system-ui, sans-serif;
+  --heading: 600 16px/24px Inter, system-ui, sans-serif;
+  --body: 400 14px/20px Inter, system-ui, sans-serif;
+  --body-strong: 500 14px/20px Inter, system-ui, sans-serif;
+  --small: 400 12px/16px Inter, system-ui, sans-serif;
+  --small-strong: 500 12px/16px Inter, system-ui, sans-serif;
+
+  --panel-shadow: 0 12px 32px rgb(0 0 0 / 50%);
+
+  --quick: 120ms cubic-bezier(0.2, 0, 0, 1);
+  --calm: 220ms cubic-bezier(0.2, 0, 0, 1);
+}

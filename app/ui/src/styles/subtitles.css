@@ -1,0 +1,24 @@
+/* Subtitles sit on the video picture and grow with it. The viewer's own look comes from looks.ts. */
+.subtitles {
+  position: absolute; pointer-events: none;
+  /* Never brighter than normal white, also over an HDR film. */
+  dynamic-range-limit: standard;
+}
+.subtitles img { position: absolute; }
+.subtitles-row { position: absolute; left: 5%; right: 5%; display: flex; flex-direction: column; gap: 0.25em; }
+.subtitles-middle { top: 50%; transform: translateY(-50%); }
+.subtitles p {
+  margin: 0; align-self: center; max-width: 90%; box-sizing: border-box; text-align: center; white-space: pre-line; text-wrap: balance;
+  /* The border is drawn first, so it never eats into the letters. */
+  paint-order: stroke fill; stroke-linejoin: round;
+}
+.subtitles p[data-column='left'] { align-self: flex-start; text-align: left; }
+.subtitles p[data-column='right'] { align-self: flex-end; text-align: right; }
+
+/* While the subtitles menu is open, the text stands beside it and not under it. */
+@media (min-width: 900px) {
+  .subtitles[data-beside] .subtitles-row { right: 356px; }
+}
+@media (max-width: 899px) {
+  .subtitles[data-beside='chat'] .subtitles-row { right: 284px; }
+}

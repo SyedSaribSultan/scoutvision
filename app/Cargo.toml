@@ -1,0 +1,8 @@
+[workspace]
+resolver = "2"
+members = ["core", "engine-mpv", "online", "share", "shell"]
+# The Windows engine is built where it is needed, not with every `cargo build`.
+default-members = ["core", "shell"]
+
+[profile.release]
+strip = true

@@ -1,0 +1,20 @@
+ScoutVision for Windows
+A film player. Windows 10 or 11, 64-bit.
+
+START
+1. Keep the whole folder together. ScoutVision.exe needs the files beside it.
+2. Open ScoutVision.exe.
+3. Windows may say "Windows protected your PC", because the app is not signed.
+   Click "More info", then "Run anyway". It asks only once.
+
+FILMS
+Put films and series into Downloads\Movies & TV. The app makes that folder.
+They show up by themselves. You can also drop a film onto the window.
+
+IF THE WINDOW STAYS EMPTY
+The app needs Microsoft's WebView2. Windows 11 has it. For some versions of
+Windows 10 get it here: https://developer.microsoft.com/microsoft-edge/webview2
+
+REMOVE IT
+Delete this folder, and the folders "ScoutVision" and "com.sarib.scoutvision"
+in %LOCALAPPDATA%. Your films stay where they are.

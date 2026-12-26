@@ -1,0 +1,7 @@
+.build/
+target/
+node_modules/
+dist/
+.DS_Store
+app/shell/gen/
+windows/package/
