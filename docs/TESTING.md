@@ -100,9 +100,9 @@ It waited for an exact still, decoded in 4K. The still is now the nearest keyfra
 | How rebuilt height sound sounds | It needs ears, and speakers that play Atmos |
 | The library in the real window, by eye | Screen capture is not permitted. The same pages were checked as pictures |
 | The question from macOS about Downloads, and the page shown after "Don't Allow" | It needs a person to answer it |
-| **Everything on a real Windows PC:** the picture under the interface, HDR, sound, media keys, dragging and resizing the window | The app was built on a Mac and has not run on Windows yet |
+| **The rest on a real Windows PC:** HDR, media keys, dragging the window | The picture under the interface and resizing were tried on one PC on 27 December 2026. These were not |
 | **A party between two homes**, and the slow relay when no direct link is possible | It needs a second home. All sharing checks ran on one Mac |
-| Sharing on a real Windows PC, and lighter copies made there | As above, and the maker there has never run |
+| Sharing on a real Windows PC, and lighter copies made there | Not checked there, and the maker there has never run |
 | A party of four people, or a whole film long | Only up to three friends with a small pretend film were tried |
 | **Linux on somebody's own computer:** decoding and lighter copies on a graphics card, real sound, NVIDIA's driver, a Wayland desktop with two screens | It ran on a virtual computer without a graphics card |
 | The `.rpm` for Intel and AMD on Fedora | The Intel and AMD `.deb` was installed and played a film on fresh Ubuntu 22.04 and 24.04 computers at GitHub (`.github/workflows/linux.yml`). On Debian 12 and Fedora 45 only the ARM packages were tried |

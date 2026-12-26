@@ -1,6 +1,6 @@
 [package]
 name = "scoutvision-share"
-version = "0.13.0"
+version = "0.13.1"
 edition = "2021"
 publish = false
 description = "Sending films between friends: links, pieces, the local address for the player, and the party. No Tauri inside"

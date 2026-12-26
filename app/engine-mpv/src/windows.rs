@@ -12,7 +12,7 @@ use windows_sys::Win32::System::LibraryLoader::GetModuleHandleW;
 use windows_sys::Win32::UI::Shell::{DefSubclassProc, SetWindowSubclass};
 use windows_sys::Win32::UI::WindowsAndMessaging::{
     CreateWindowExW, DefWindowProcW, GetClientRect, PostMessageW, RegisterClassExW, SetWindowPos, HWND_BOTTOM, SIZE_MINIMIZED, SWP_NOACTIVATE,
-    WM_APP, WM_SIZE, WNDCLASSEXW, WS_CHILD, WS_CLIPCHILDREN, WS_CLIPSIBLINGS, WS_VISIBLE,
+    WM_APP, WM_SIZE, WNDCLASSEXW, WS_CHILD, WS_CLIPCHILDREN, WS_VISIBLE,
 };
 
 /// "mpv has something to say."
@@ -41,7 +41,8 @@ pub fn prepare(window: *mut c_void) -> Result<Vec<(&'static str, String)>, Strin
             ..std::mem::zeroed()
         };
         RegisterClassExW(&description);
-        let style = WS_CHILD | WS_VISIBLE | WS_CLIPCHILDREN | WS_CLIPSIBLINGS;
+        // Without WS_CLIPSIBLINGS: with it Windows cuts away all that lies under the page, though the page is see-through.
+        let style = WS_CHILD | WS_VISIBLE | WS_CLIPCHILDREN;
         let stage = CreateWindowExW(0, class.as_ptr(), std::ptr::null(), style, 0, 0, 1, 1, window, std::ptr::null_mut(), module, std::ptr::null());
         if stage.is_null() {
             return Err(format!("No place for the picture could be made: {}", std::io::Error::last_os_error()));

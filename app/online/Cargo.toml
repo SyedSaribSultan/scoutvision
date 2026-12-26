@@ -1,6 +1,6 @@
 [package]
 name = "scoutvision-online"
-version = "0.13.0"
+version = "0.13.1"
 edition = "2021"
 publish = false
 description = "What the app may look up online, when the viewer allows it: film details and subtitles. No Tauri inside"

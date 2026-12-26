@@ -1,6 +1,6 @@
 [package]
 name = "scoutvision-engine-mpv"
-version = "0.13.0"
+version = "0.13.1"
 edition = "2021"
 publish = false
 description = "The player engine for Windows and Linux: libmpv behind the same C functions as the Apple engine"

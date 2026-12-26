@@ -1,6 +1,6 @@
 # ScoutVision
 
-A film player for the Mac that plays Dolby Vision, HDR and Atmos files the way Apple's own apps do. Versions for Windows and Linux are built and wait for their first run on a real PC. It opens on a home with your films and where you left off. Phones and TVs may come later.
+A film player for the Mac that plays Dolby Vision, HDR and Atmos files the way Apple's own apps do. There are versions for Windows and Linux too. The Linux one waits for its first run on a real PC. It opens on a home with your films and where you left off. Phones and TVs may come later.
 
 ## Status
 
@@ -9,7 +9,7 @@ A film player for the Mac that plays Dolby Vision, HDR and Atmos files the way A
 - **Previous and next, subtitles on by default:** 23 December 2026, version 0.3.0.
 - **Media keys for previous and next, Escape as the way back, instant tooltips:** 23 December 2026, version 0.4.0.
 - **Tags beside the title, a click on the film plays or pauses, long track names shortened:** 23 December 2026, version 0.5.0.
-- **The Windows version:** first built on 23 December 2026, now the same version as the Mac. **Not yet run on Windows.**
+- **The Windows version:** first built on 23 December 2026, now version 0.13.1. First run on a real PC on 27 December 2026. The picture stayed black there up to 0.13.0, and 0.13.1 shows it. **HDR and films to and from friends are not tested there yet.**
 - **Subtitle looks, clear voices, night sound, pictures on the timeline, history, sleep timer:** 25 December 2026, version 0.7.0.
 - **Watching with friends, automatic quality, films from links and torrents:** built on 25 December 2026. Tested on one Mac. **Not yet run between two homes.**
 - **More folders and drives, posters, film pages, subtitles from the web:** built on 25 December 2026, version 0.8.0.
@@ -109,7 +109,7 @@ The build plan, the first proof and the research reports are working papers. The
 
 ## Next
 
-1. The first run on a real Windows PC, with `windows/check.ps1` and by hand.
+1. The rest of the checks on a real Windows PC: HDR, media keys, and films to and from friends.
 2. The first party between two homes.
 3. The first run on somebody's own Linux computer, with a graphics card.
 4. More for the home screen, drawn in Figma section 12 and not built: My list, Pick for tonight.
