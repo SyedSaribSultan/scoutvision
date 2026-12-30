@@ -21,7 +21,17 @@ A film player for the Mac that plays Dolby Vision, HDR and Atmos files the way A
 
 There is no telemetry and no account. A film goes to a friend only when you invite them and let them in. [SHARING.md](docs/SHARING.md) says what sharing, links and torrents send out.
 
+## Download
+
+Ready-made files are on the [releases page](https://github.com/SyedSaribSultan/scoutvision/releases/latest). The app is not signed, so the computer asks once when you first open it.
+
+- **Mac:** the `mac-apple-silicon` zip. It needs an Apple chip (M1 or newer) and macOS 14.4 or newer.
+- **Windows 10 or 11, 64-bit:** the `windows` zip.
+- **Linux:** the `.deb` or `.rpm`, see [On Linux](#on-linux).
+
 ## Use it
+
+To build it yourself on a Mac:
 
 1. Close ScoutVision if it is open.
 2. Run `./install.sh` in this folder. It builds everything and puts `ScoutVision.app` in Applications.
@@ -53,7 +63,7 @@ Press `?` in the app for every key.
 
 ## On Linux
 
-For Intel and AMD computers. The packages are on the [releases page](https://github.com/SyedSaribSultan/scoutvision/releases/latest).
+For Intel and AMD computers, and for ARM computers (the files with `arm64` in the name). The packages are on the [releases page](https://github.com/SyedSaribSultan/scoutvision/releases/latest).
 
 | Your Linux | File | Install it |
 |---|---|---|

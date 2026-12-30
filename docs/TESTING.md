@@ -15,7 +15,7 @@ Every check runs silent. None of them changes your films or the app's own data. 
 | `checks/engine-mpv.sh FILM...` | The Windows engine on a Mac, on real films, without a picture | 1 min for three films |
 | `checks/linux.sh` | On Linux, on a pretend screen: the engine alone, then the real app. The film seen through the page the right way up, resizing, the small window, the desktop's media panel, closing | 1 min |
 | `windows/check.ps1 -App <folder> -Film <film>` | On a Windows PC: the app starts, a film opens and can be seen through the interface, resizing, pausing, closing. Leaves pictures and the log | 1 min |
-| `checks/engine/run.sh` | The real engine on five films from Downloads, three at a time | 4 min |
+| `checks/engine/run.sh` | The real engine on films from Downloads, three at a time. They are named in `checks/engine/films.local`, which is not committed, or given as arguments | 4 min |
 | `cd app && cargo test -p scoutvision-share` | Three friends getting one film, closing and going on, watching while it arrives, staying in step, strangers, automatic quality on a held line, web links, torrents. Pretend homes, a pretend site and a pretend torrent, all inside this Mac. Needs `app/maker/build.sh mac` once | 1 to 2 min |
 | `cd app && cargo test -p scoutvision-share -- --ignored --nocapture` | Two homes on this Mac find each other through iroh's public service, six times. **It uses the internet** | 1 min |
 | `checks/together.sh FILM` | Two copies of the real app, host and friend: invite, letting in, watching while it arrives, staying in step, chat, changing quality, the same film at the end. **It uses the internet** to find the other copy | 2 to 4 min |
@@ -36,14 +36,14 @@ For a run by hand, these can be set: `SV_MUTE=1` (silent), `SV_BACKGROUND=1` (be
 | Measure | Target | Result |
 |---|---|---|
 | Open to first picture | under 1 s | 0.2 to 0.25 s in the packed app, files already in the disk cache |
-| CPU while playing 4K | under 10 % of one core | What If 10 %, Dune 9 %, Homecoming 14 % with picture subtitles |
+| CPU while playing 4K | under 10 % of one core | Dolby Digital Plus Atmos episode 10 %, first Dolby Vision profile 7 film 9 %, second 14 % with picture subtitles |
 | CPU while nothing plays | about 0 | 0 % |
-| Memory while playing | under 300 MB | What If 108 MB, Dune 168 MB. **Homecoming misses it: it climbs for about 90 s, then stays between 480 and 515 MB** |
+| Memory while playing | under 300 MB | Atmos episode 108 MB, first profile 7 film 168 MB. **The second profile 7 film misses it: it climbs for about 90 s, then stays between 480 and 515 MB** |
 | App size | under 80 MB | 62 MB |
 
-Homecoming is an 80 Mbit/s disc copy. About 220 MB of its memory is Apple's own playback buffer. A smaller forward buffer was tried and did not help.
+The second profile 7 film is an 80 Mbit/s disc copy. About 220 MB of its memory is Apple's own playback buffer. A smaller forward buffer was tried and did not help.
 
-What If and Dune were measured for 10 s soon after opening, before the last engine fix. Launch to window was not measured on its own.
+The Atmos episode and the first profile 7 film were measured for 10 s soon after opening, before the last engine fix. Launch to window was not measured on its own.
 
 **The library, measured on 23 December 2026** with 36 films in 4K, 9 folders:
 
@@ -64,9 +64,9 @@ What If and Dune were measured for 10 s soon after opening, before the last engi
 
 | Film open | Before (0.9.0) | Now (0.10.0) |
 |---|---|---|
-| Loki, episode 3, 20 minutes in | 1.05 s, and no still was made in time | 0.03 s |
-| What If, episode 5, 20 minutes in | 0.84 s | 0.04 s |
-| Loki in a party | 0.8 s | 0.03 s. The app itself ends half a second later, out of sight |
+| A 4K series episode, 20 minutes in | 1.05 s, and no still was made in time | 0.03 s |
+| A Dolby Digital Plus Atmos episode, 20 minutes in | 0.84 s | 0.04 s |
+| The first episode in a party | 0.8 s | 0.03 s. The app itself ends half a second later, out of sight |
 
 It waited for an exact still, decoded in 4K. The still is now the nearest keyframe, and the window goes before anything else.
 
@@ -115,13 +115,13 @@ It waited for an exact still, decoded in 4K. The still is now the nearest keyfra
 |---|---|---|
 | **Changing the audio track while paused sent the film back to 0:00**, now and then | The engine was loading for a tenth of a second. On a busy Mac the app missed that, and did not put the place right | 2 in 108 before, 0 in 216 after. `checks/engine` now does it six times per film, with other films beside it |
 | **Pictures on the timeline stayed black** in 0.7.0 and 0.8.0 | The app's security rule for pictures did not allow the addresses they come under. The picture check ran without that rule | The rule allows them. The picture check now runs under the app's own rule, and failed before the fix |
-| **Dune Part Two stood still for ever at its end**, so it never counted as finished | One sound track runs 66 seconds longer than the picture | It ends with the picture now. `checks/engine` jumps to the end of a film in two ways |
+| **A Dolby Vision profile 7 film stood still for ever at its end**, so it never counted as finished | One sound track runs 66 seconds longer than the picture | It ends with the picture now. `checks/engine` jumps to the end of a film in two ways |
 
 ## Open fault
 
 | Fault | Cause | Seen |
 |---|---|---|
-| **Changing the sound track while paused moves Dune Part Two back by about half a second**, at some places | The part of the film that is loaded again begins 0.55 s late in the file, and the engine puts the paused film that much too early. Each further change moves it on by about 0.04 s. It is not the old jump to 0:00 | 3 of 4 runs with Dune alone on 25 December 2026. Also in the run with all films, three at a time: 0.55 s. The check allows less than 0.5 s |
+| **Changing the sound track while paused moves a Dolby Vision profile 7 film back by about half a second**, at some places | The part of the film that is loaded again begins 0.55 s late in the file, and the engine puts the paused film that much too early. Each further change moves it on by about 0.04 s. It is not the old jump to 0:00 | 3 of 4 runs with that film alone on 25 December 2026. Also in the run with all films, three at a time: 0.55 s. The check allows less than 0.5 s |
 
 ## Known limits
 
@@ -130,7 +130,7 @@ It waited for an exact still, decoded in 4K. The still is now the nearest keyfra
 - **Sharing, links and torrents** have their own list in [SHARING.md](SHARING.md), section 1a.
 - **Changing the audio track or its delay** reloads the film at the same place.
 - **A subtitle file added by hand** is not remembered for the next time, and one that cannot be read says nothing.
-- **Eternals** in the library has no English subtitles, so it shows none until a file is added.
+- **A film without English subtitles** shows none until a file is added.
 - **The Now Playing panel** shows previous and next in place of its 10 second jumps when the folder holds another film. macOS has room for one pair.
 - **The Now Playing panel** shows the length of the whole file, also for the odd film whose sound runs on after the picture.
 - **Fonts of this computer** can be chosen for subtitles. On another computer without that font, the letters fall back to a plain one.

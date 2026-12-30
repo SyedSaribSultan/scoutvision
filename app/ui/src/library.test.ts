@@ -71,7 +71,7 @@ test('the film to go on with', () => {
   // The last one was watched, an earlier one was not.
   expect(label(one, { ...two, watched: true })).toBe('Carry on with episode 1')
   expect(label({ ...one, watched: true }, { ...two, watched: true })).toBe('Play from the start')
-  expect(label({ title: 'Iron Man' }, { title: 'Thor' })).toBe('Play')
+  expect(label({ title: 'Iron Gate' }, { title: 'Vale' })).toBe('Play')
   expect(label({ title: '1917' }, { title: '2012' })).toBe('Play')
   expect(label(one, { ...two, ready: false })).toBeUndefined()
 })

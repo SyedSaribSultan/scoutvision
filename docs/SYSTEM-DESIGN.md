@@ -33,12 +33,12 @@ This table is the honest target. It uses the formats found in your own Downloads
 
 | Format (your files) | MacBook Pro, built-in screen and speakers | Windows laptop |
 |---|---|---|
-| **Dolby Vision profile 8** (Shang-Chi, Far From Home) | True Dolby Vision, through Apple's own decoder | Mapped to HDR10. Good, but not Dolby's own processing |
-| **Dolby Vision profile 7** (Dune Part Two, Homecoming) | Converted live to profile 8.1. The extra layer's brightness can be folded in | The extra layer is used (new in mpv 0.42, still has bugs), then HDR10 |
-| **HDR10** (Doctor Strange, No Way Home) | Full HDR on the XDR screen | Full HDR10 when Windows HDR is on |
-| **Atmos in Dolby Digital Plus** (What If, Moon Knight, WandaVision) | Real Atmos, rendered by Apple on speakers and AirPods | 5.1 on the laptop. Full Atmos through HDMI to a receiver |
-| **Atmos in TrueHD** (Dune, Shang-Chi, Homecoming) | Lossless 7.1. A rebuilt height bed is available, marked experimental | 7.1 on the laptop. Full Atmos through HDMI to a receiver |
-| **DTS-HD MA** (Homecoming) | Lossless 7.1 | 7.1, or untouched through HDMI |
+| **Dolby Vision profile 8** (two films) | True Dolby Vision, through Apple's own decoder | Mapped to HDR10. Good, but not Dolby's own processing |
+| **Dolby Vision profile 7** (two films) | Converted live to profile 8.1. The extra layer's brightness can be folded in | The extra layer is used (new in mpv 0.42, still has bugs), then HDR10 |
+| **HDR10** (two films) | Full HDR on the XDR screen | Full HDR10 when Windows HDR is on |
+| **Atmos in Dolby Digital Plus** (three series) | Real Atmos, rendered by Apple on speakers and AirPods | 5.1 on the laptop. Full Atmos through HDMI to a receiver |
+| **Atmos in TrueHD** (three films) | Lossless 7.1. A rebuilt height bed is available, marked experimental | 7.1 on the laptop. Full Atmos through HDMI to a receiver |
+| **DTS-HD MA** (one film) | Lossless 7.1 | 7.1, or untouched through HDMI |
 | **Subtitles: PGS, VobSub, SRT** | All supported | All supported |
 
 - **External screens on a Mac:** Apple converts Dolby Vision to HDR10 for non-Apple displays. A Mac never sends a Dolby Vision signal.
@@ -58,8 +58,8 @@ So the app has **one interface, one shared core, and one "player contract"**. Be
 
 ```
 ┌──────────────────────────────────────────────────────────────┐
-│ INTERFACE   React + TypeScript, built on sarib-design        │
-│ Player controls now. Home, library, detail, search later.    │
+│ INTERFACE   React + TypeScript, tokens from Figma            │
+│ Player controls, home, library, film pages, search.          │
 └──────────────────────────────▲───────────────────────────────┘
                                │ the player contract (section 6)
 ┌──────────────────────────────┴───────────────────────────────┐
@@ -72,13 +72,13 @@ So the app has **one interface, one shared core, and one "player contract"**. Be
 │ APPLE ENGINE   │     │ MPV ENGINE      │    │ ANDROID ENGINE │
 │ AetherEngine   │     │ libmpv          │    │ Media3         │
 │ Mac first.     │     │ Windows, Linux. │    │ Later: phones  │
-│ Later: iPhone, │     │ Fallback on Mac.│    │ and Android TV │
+│ Later: iPhone, │     │                 │    │ and Android TV │
 │ iPad, Apple TV │     │                 │    │                │
 └────────────────┘     └─────────────────┘    └────────────────┘
 ┌──────────────────────────────────────────────────────────────┐
 │ CORE   Rust, no interface code                               │
-│ Now: file probing, resume positions.                         │
-│ Later: scanning, matching, artwork, sync, home rows.         │
+│ Now: probing, resume, titles, track choice, the library.     │
+│ Later: sync.                                                 │
 └──────────────────────────────────────────────────────────────┘
 ```
 
@@ -120,7 +120,7 @@ So the app has **one interface, one shared core, and one "player contract"**. Be
 - **No HDR on Linux:** that OpenGL surface has ordinary colours, so mpv maps HDR and Dolby Vision down to them. HDR would need a Wayland window that mpv owns, and that has no place under the page.
 - **Packages, not an AppImage:** an AppImage would bring its own copy of the page's engine, and those often stay blank with a newer graphics driver. A `.deb` and an `.rpm` use the system's own.
 - **Audio:** mpv decodes to 5.1 or 7.1. Raw Dolby and DTS through HDMI to a receiver is planned, not built.
-- **On Mac:** added only if a file turns up that the Apple engine cannot play.
+- **On Mac:** not built. It gets added only if a file turns up that the Apple engine cannot play.
 
 ### 5.3 Android engine (later)
 
@@ -129,8 +129,8 @@ So the app has **one interface, one shared core, and one "player contract"**. Be
 
 ### 5.4 Choosing the engine
 
-- **One router decides per file**, from the file's probe result and the device.
-- **On Mac:** Apple engine first. If it reports a format it cannot play, the mpv engine takes over.
+- **The engine is set by the device**, when the app is built.
+- **On Mac:** the Apple engine only. There is no mpv fallback.
 - **On Windows and Linux:** always mpv.
 - **The choice is visible** in the playback details panel, never hidden.
 
@@ -167,6 +167,8 @@ The player comes first. The library is designed now so that nothing has to be re
 
 **Sources and providers are plug-ins**
 
+*The original plan. Posters were taken out in 0.12.0: the cards show a picture from the film.*
+
 | Plug-in type | Job | Examples |
 |---|---|---|
 | **Source** | List and open files | Local folders, mounted network shares; later direct SMB, online sources |
@@ -179,7 +181,6 @@ The player comes first. The library is designed now so that nothing has to be re
 - **Refuse to guess.** A match must score well and clearly beat every rival. Otherwise it goes to a review list with the reason.
 - **A missing drive never wipes the library.** Absent files are marked missing, not deleted.
 - **Home videos and courses are never matched** against film databases. They use folder order and frame thumbnails.
-- **Posters are stored at display size.** A screen of full-size posters used 800 MB in Skrin's tests.
 
 **Home screen rows, in order**
 
@@ -198,12 +199,12 @@ The player comes first. The library is designed now so that nothing has to be re
 
 | Store | Holds | If lost |
 |---|---|---|
-| **catalogue.db** | Items, files, probe results, matches | Rebuilt by scanning again |
-| **user.db** | Resume positions, watched marks, hand-made matches | Precious. Backed up and synced |
-| **Artwork cache** | Posters and thumbnails at display size | Downloaded again |
-| **Sync folder** | One log per device | Rebuilt from user.db |
+| **scoutvision.db** | Resume positions, watched marks, history, settings, added folders, which cover belongs to which film | Precious |
+| **covers, stills** | Pictures made from the films | Made again |
+| **details, subtitles** | Stories and cast, and subtitle files taken from the web | Fetched again |
 
-- **Both databases are SQLite**, and they never sit on a network share.
+- **The database is SQLite**, in the app's data folder.
+- **Sync between devices is not built.**
 
 ## 9. What we take from where
 
@@ -218,15 +219,17 @@ The player comes first. The library is designed now so that nothing has to be re
 | **Frame Player, Soia, Plozz, Plezy, Jellyfin, Kodi, MacLC** | GPL | Lessons and conventions only | Read, never copied |
 
 - **Why GPL code is "read only":** copying it would force the whole app to be GPL. Keeping to ideas leaves both doors open, private or public.
-- **Dolby patents:** personal use is fine. Distributing the app would need a proper look at Dolby and DTS licensing first.
+- **Dolby patents:** personal use is fine. Distributing the app would need a proper look at Dolby and DTS licensing first. The app has been public since 27 December 2026. Such a look is not recorded.
 
 ## 10. Build order
 
 Each phase ends with something you can use. No phase starts until the one before it passes.
 
+*The original plan. Posters were taken out in 0.12.0.*
+
 | Phase | What gets built | Done when |
 |---|---|---|
-| **0. Two proofs** | A: Apple engine under a Tauri window on this Mac. B: mpv under a Tauri window on the Lenovo | See the pass list below |
+| **0. Two proofs** | A: Apple engine under a Tauri window on this Mac. B: mpv under a Tauri window on a Windows PC | See the pass list below |
 | **1. The player** | Open and drag in files, controls, timeline with chapters, audio and subtitle choice, all subtitle types, resume, next episode in a folder, playback details panel, shortcuts, fullscreen | You use it daily in place of Plozz and IINA |
 | **2. Library base** | Folder scanning, folder browsing, frame thumbnails, Continue watching | Every kind of media can be browsed and resumed |
 | **3. Poster wall and home** | File-name parsing, matching with a review list, posters, detail pages, home rows | It looks and feels like a streaming app |
@@ -235,14 +238,14 @@ Each phase ends with something you can use. No phase starts until the one before
 | **6. Phones** | Android through Tauri and Media3; iPhone and iPad | Same interface in your pocket |
 | **7. TVs** | Android TV; Apple TV with its own SwiftUI interface | Same library on the sofa |
 
-**Phase 0 pass list (tested on your own films)**
+**Phase 0 pass list (tested on your own films). History: the first Windows run was on 27 December 2026**
 
-- **Dune Part Two** (profile 7) and **Shang-Chi** (profile 8) play as Dolby Vision on the Mac, at full XDR brightness.
-- **What If** plays with real Atmos on the MacBook speakers.
+- **A profile 7 film and a profile 8 film** play as Dolby Vision on the Mac, at full XDR brightness.
+- **A Dolby Digital Plus Atmos episode** plays with real Atmos on the MacBook speakers.
 - **Picture matches Plozz**, which uses the same engine, side by side.
 - **Play, pause and seek** work from the web interface, with no flash of the desktop.
 - **Processor use** stays under 10 % of one core for 4K HDR on the Mac.
-- **On the Lenovo:** the same interface drives mpv, with HDR10 when Windows HDR is on.
+- **On a Windows PC:** the same interface drives mpv, with HDR10 when Windows HDR is on.
 
 **If proof A fails**
 
@@ -283,7 +286,7 @@ On 22 December 2026 you said to go with what is recommended. These are the recom
 | Decision | Taken | Why |
 |---|---|---|
 | **Start phase 0** | Yes. Proof A is built and passes | It was the one unproven part of the design |
-| **Private or public** | Private and personal | No signing cost, no Dolby licensing question. It can be opened up later |
+| **Private or public** | Private at first. Public since 27 December 2026, MIT, with downloads | At first: no signing cost, no Dolby licensing question. A licensing review is not recorded |
 | **Linux** | Built on 27 December 2026, as packages for Ubuntu, Mint, Debian and Fedora | For you and for friends who use it |
 | **Devices after Mac and Windows** | Android TV and Android phone first, then iPhone and iPad, then Apple TV | Tauri with Media3 is already proven on Android. Apple TV needs its own interface, so it comes last |
 | **The name** | ScoutVision | Chosen on 22 December 2026 |
@@ -295,4 +298,3 @@ On 22 December 2026 you said to go with what is recommended. These are the recom
 **Still open, because only you know them**
 
 1. **Do you own a receiver or soundbar?** It decides whether raw Atmos passthrough on Windows is worth building early.
-2. **Is the Lenovo's screen HDR?** It decides what "best" means for proof B.

@@ -6,3 +6,4 @@ dist/
 app/shell/gen/
 windows/package/
 linux/package/
+checks/engine/films.local

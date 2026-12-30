@@ -291,23 +291,23 @@ mod tests {
     fn real_films_with_subtitles_on_forced_and_off() {
         // Film, audio, forced subtitles, subtitles when on.
         let table = [
-            ("Doctor Strange", 1, Some(3), Some(2)),
-            ("Dune.Part.Two", 1, None, Some(4)),
-            ("Eternals", 1, None, None),
-            ("Loki - S01.E03", 1, None, Some(3)),
-            ("Loki - S01.E04", 1, None, Some(3)),
-            ("Loki - S01.E05", 1, None, Some(3)),
-            ("Loki - S01.E06", 1, None, Some(3)),
-            ("What.If.S01E01", 1, None, Some(2)),
-            ("What.If.S01E09", 1, None, Some(2)),
-            ("Moon.Knight.S01E01", 1, None, Some(2)),
-            ("Shang-Chi", 3, Some(5), Some(6)),
-            ("Spider-Man - No Way Home", 1, None, Some(2)),
-            ("Spider-Man Far from Home", 1, None, Some(3)),
-            ("Spider-Man.Homecoming", 1, Some(14), Some(15)),
-            ("WandaVision.S01E01", 1, None, Some(7)),
-            ("WandaVision.S01E03", 1, None, Some(4)),
-            ("WandaVision.S01E05", 0, None, Some(3)),
+            ("Doctor Marlow", 1, Some(3), Some(2)),
+            ("Tide.Part.Two", 1, None, Some(4)),
+            ("Ancients", 1, None, None),
+            ("Kestrel - S01.E03", 1, None, Some(3)),
+            ("Kestrel - S01.E04", 1, None, Some(3)),
+            ("Kestrel - S01.E05", 1, None, Some(3)),
+            ("Kestrel - S01.E06", 1, None, Some(3)),
+            ("Just.Suppose.S01E01", 1, None, Some(2)),
+            ("Just.Suppose.S01E09", 1, None, Some(2)),
+            ("Night.Heron.S01E01", 1, None, Some(2)),
+            ("Shen-Lo", 3, Some(5), Some(6)),
+            ("Paper-Man - The Long Road", 1, None, Some(2)),
+            ("Paper-Man Far from Shore", 1, None, Some(3)),
+            ("Paper-Man.Reunion", 1, Some(14), Some(15)),
+            ("MaraVision.S01E01", 1, None, Some(7)),
+            ("MaraVision.S01E03", 1, None, Some(4)),
+            ("MaraVision.S01E05", 0, None, Some(3)),
         ];
         for (name, audio, when_forced, when_on) in table {
             let probe = probe(name);
@@ -328,18 +328,18 @@ mod tests {
     #[test]
     fn real_films_in_other_languages() {
         let hindi = settings(&["hin"], &[], SubtitleMode::Forced);
-        assert_eq!(pick(&probe("Shang-Chi"), &hindi), (Some(2), None));
+        assert_eq!(pick(&probe("Shen-Lo"), &hindi), (Some(2), None));
         let italian = settings(&["ita"], &["ita"], SubtitleMode::Forced);
-        assert_eq!(pick(&probe("Dune"), &italian), (Some(3), Some(7)));
+        assert_eq!(pick(&probe("Tide"), &italian), (Some(3), Some(7)));
         let french = settings(&["fre"], &["fre"], SubtitleMode::Forced);
-        assert_eq!(pick(&probe("Spider-Man.Homecoming"), &french).0, Some(5));
-        // Eternals has no Japanese sound, so the first track plays.
+        assert_eq!(pick(&probe("Paper-Man.Reunion"), &french).0, Some(5));
+        // Ancients has no Japanese sound, so the first track plays.
         let japanese = settings(&["jpn"], &["jpn"], SubtitleMode::Forced);
-        assert_eq!(pick(&probe("Eternals"), &japanese), (Some(1), None));
+        assert_eq!(pick(&probe("Ancients"), &japanese), (Some(1), None));
         // English sound for a German viewer with no German sound: full German subtitles.
         let german = settings(&["ger"], &["ger"], SubtitleMode::Forced);
-        assert_eq!(pick(&probe("Spider-Man - No Way Home"), &german).0, Some(1));
-        let chosen = pick(&probe("Doctor Strange"), &german).1;
+        assert_eq!(pick(&probe("Paper-Man - The Long Road"), &german).0, Some(1));
+        let chosen = pick(&probe("Doctor Marlow"), &german).1;
         assert_eq!(chosen, Some(8), "the full German track, not the one titled Forced");
     }
 
@@ -439,7 +439,7 @@ mod tests {
 
     #[test]
     fn a_saved_choice_wins_while_its_track_exists() {
-        let film = probe("Shang-Chi");
+        let film = probe("Shen-Lo");
         let choose = |audio_id, subtitle| {
             let saved = Saved { audio_id, subtitle, ..Saved::default() };
             let choice = choose_tracks(&film, &[], &foreign_only(), &saved);

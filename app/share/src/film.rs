@@ -140,7 +140,7 @@ mod tests {
         assert_eq!(clean_name("../../etc/passwd.mkv").as_deref(), Some("passwd.mkv"));
         assert_eq!(clean_name("C:\\Windows\\film.mkv").as_deref(), Some("film.mkv"));
         assert_eq!(clean_name(".hidden.mkv").as_deref(), Some("hidden.mkv"));
-        assert_eq!(clean_name("What if...?.mkv").as_deref(), Some("What if... .mkv"));
+        assert_eq!(clean_name("Just suppose...?.mkv").as_deref(), Some("Just suppose... .mkv"));
         for bad in ["", "..", "/", "nul.mkv", "COM1.mkv", "a/.."] {
             assert_eq!(clean_name(bad), None, "{bad}");
         }

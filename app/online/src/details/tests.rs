@@ -62,22 +62,22 @@ fn chosen(asked: &Asked, entries: Vec<Entry>) -> Option<u32> {
 
 #[test]
 fn titles_agree_however_they_are_written() {
-    for (a, b) in [("Dune: Part Two", "Dune Part 2"), ("Spider-Man", "spiderman"), ("Amélie", "Amelie"), ("The Matrix", "Matrix"), ("Rocky II", "Rocky 2"), ("Mr. & Mrs. Smith", "Mr and Mrs Smith"), ("Schindler's List", "Schindlers List")] {
+    for (a, b) in [("Tide: Part Two", "Tide Part 2"), ("Paper-Man", "paperman"), ("Amélie", "Amelie"), ("The Matrix", "Matrix"), ("Rocky II", "Rocky 2"), ("Mr. & Mrs. Smith", "Mr and Mrs Smith"), ("Schindler's List", "Schindlers List")] {
         assert_eq!(fit::plain(a), fit::plain(b));
     }
-    for (a, b) in [("Dune", "Dune: Part Two"), ("Alien", "Aliens"), ("V", "5"), ("The", "A")] {
+    for (a, b) in [("Tide", "Tide: Part Two"), ("Alien", "Aliens"), ("V", "5"), ("The", "A")] {
         assert_ne!(fit::plain(a), fit::plain(b));
     }
 }
 
 #[test]
 fn only_a_film_whose_title_year_and_length_fit_is_taken() {
-    let dunes = || vec![entry("Dune", 1984, 137.0), entry("Dune", 2021, 155.0), entry("Dune: Part Two", 2024, 166.0)];
-    assert_eq!(chosen(&film("Dune", Some(2021), 155.0), dunes()), Some(2021));
-    assert_eq!(chosen(&film("Dune", Some(2020), 155.0), dunes()), Some(2021), "a festival a year before");
-    assert_eq!(chosen(&film("Dune", None, 155.0), dunes()), None, "both could be it");
-    assert_eq!(chosen(&film("Dune", Some(2021), 3.0), dunes()), None, "a trailer");
-    assert_eq!(chosen(&film("Dune", Some(2005), 155.0), dunes()), None);
+    let tides = || vec![entry("Tide", 1984, 137.0), entry("Tide", 2021, 155.0), entry("Tide: Part Two", 2024, 166.0)];
+    assert_eq!(chosen(&film("Tide", Some(2021), 155.0), tides()), Some(2021));
+    assert_eq!(chosen(&film("Tide", Some(2020), 155.0), tides()), Some(2021), "a festival a year before");
+    assert_eq!(chosen(&film("Tide", None, 155.0), tides()), None, "both could be it");
+    assert_eq!(chosen(&film("Tide", Some(2021), 3.0), tides()), None, "a trailer");
+    assert_eq!(chosen(&film("Tide", Some(2005), 155.0), tides()), None);
     assert_eq!(chosen(&film("Boat", None, 0.0), vec![entry("Boat", 2009, 90.0)]), None, "nothing but the name fits");
     assert_eq!(chosen(&film("Boat", None, 3.0), vec![entry("Boat", 2009, 90.0)]), None, "a home video");
     assert_eq!(chosen(&film("The Fellowship of the Ring", Some(2001), 228.0), vec![entry("The Fellowship of the Ring", 2001, 178.0)]), Some(2001), "the long version");
@@ -235,7 +235,7 @@ async fn real_films_and_series_are_found() {
     let folder = tempfile::tempdir().unwrap();
     let book = Book::new(folder.path().join("details"));
     let wanted = [
-        ("Dune.Part.Two.2024.2160p.UHD.BluRay.mkv", 166.0, "Dune: Part Two", Some(2024)), ("Parasite.2019.1080p.mkv", 132.0, "Parasite", Some(2019)),
+        ("Night.of.the.Living.Dead.1968.1080p.mkv", 96.0, "Night of the Living Dead", Some(1968)), ("Parasite.2019.1080p.mkv", 132.0, "Parasite", Some(2019)),
         ("Heat.1995.1080p.mkv", 170.0, "Heat", Some(1995)), ("Spirited Away (2001).mkv", 125.0, "Spirited Away", Some(2001)),
         ("Breaking.Bad.S01E01.1080p.mkv", 58.0, "Breaking Bad", Some(2008)), ("Shameless.S01E12.mkv", 52.0, "Shameless", Some(2011)),
     ];

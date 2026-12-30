@@ -400,7 +400,7 @@ impl Release {
         let is_maker = |word: &String| {
             (3..=15).contains(&word.len()) && word.chars().all(char::is_alphanumeric) && !word.chars().all(|c| c.is_ascii_digit()) && word != "ray" && word != "rip"
         };
-        // Only a name that says its source is that of a release. "Spider-Man" was not made by Man.
+        // Only a name that says its source is that of a release. "Paper-Man" was not made by Man.
         let source = source(name);
         Release { maker: maker.filter(|word| source.is_some() && is_maker(word)), source }
     }
@@ -615,7 +615,7 @@ mod tests {
     #[test]
     fn what_to_look_for() {
         for (path, title, year, episode) in [
-            ("/f/Dune.Part.Two.2024.2160p.WEB-DL.mkv", "Dune Part Two", Some(2024), None),
+            ("/f/Tide.Part.Two.2024.2160p.WEB-DL.mkv", "Tide Part Two", Some(2024), None),
             ("/f/Northbound.S02E05.The.Pass.1080p.WEB.mkv", "Northbound", None, Some((2, 5))),
             ("/f/Northbound.S01E01E02.mkv", "Northbound", None, Some((1, 1))),
             ("/f/2001 A Space Odyssey (1968).mkv", "2001 A Space Odyssey", Some(1968), None),

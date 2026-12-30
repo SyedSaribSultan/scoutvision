@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Built on 25 December 2026: parties, sending, automatic quality, links and torrents. Tested on one Mac. **Nothing has run between two homes or on a real Windows PC yet.** Section 1a says where the app differs from this design |
+| **Status** | Built on 25 December 2026: parties, sending, automatic quality, links and torrents. Tested on one Mac. **No sharing has run between two homes or on a real Windows PC yet.** Section 1a says where the app differs from this design |
 | **Covers** | Sending a film, watching it while it arrives, torrents, and the watch party that sits on top |
 | **Drawn in** | Figma, ScoutVision page, section 13 |
 | **Evidence** | Two research reports, on watching together and on links and torrents, and the tests beside them. They are working papers and not part of the public copy |
@@ -521,7 +521,6 @@ The free film Sintel from the public torrent network, one run, download held to 
 
 - The film in the friend's library was identical, byte for byte.
 - Copies passed on between two friends, and links and torrents from a pretend site and a pretend sender, pass in `cargo test -p scoutvision-share`.
-- The owner's line was measured at 62 Mbps up and 82 Mbps down.
 
 **Not tested:** two homes, the free relay, four computers at once, a real Windows PC, making copies on Windows, Atmos on an arriving film, a large or rare torrent, an older Mac as the maker, a whole evening.
 
@@ -540,6 +539,6 @@ Steps 2 to 6 are built, and tried on one Mac only. Step 1 is still open, so no "
 
 ## 13. Open
 
-1. **The first run on a real Windows PC.** Friends have Windows and Macs (answered on 25 December 2026), and every mix has to work. The Windows version has never run on a PC, so that comes before step 2.
+1. **The first sharing on a real Windows PC.** Friends have Windows and Macs (answered on 25 December 2026), and every mix has to work. The Windows version first ran on a PC on 27 December 2026. Sharing has not been tried there, so that comes before step 2.
 2. **The first party between two homes.**
 3. **Installing on a friend's Mac.** It needs an Apple chip (M1 or newer) and macOS 14.4. Intel Macs cannot run it. The app is not signed by a paid Apple developer account, so macOS stops the first start. Your friend must allow it by hand in System Settings, or the account costs $99 a year.

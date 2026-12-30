@@ -1,7 +1,7 @@
 //! Reads a file name: title, year, season, episode.
 //!
-//! The `hunch` crate was tried first. It reads "Dune.Part.Two" as "Dune" and
-//! "Spider-Man - No Way Home" as "Spider-Man", so this small reader does the work.
+//! The `hunch` crate was tried first. It reads "Tide.Part.Two" as "Tide" and
+//! "Paper-Man - The Long Road" as "Paper-Man", so this small reader does the work.
 
 use std::path::Path;
 use std::sync::LazyLock;
@@ -222,72 +222,72 @@ mod tests {
     fn real_names() {
         for (path, title, subtitle) in [
             (
-                "Doctor Strange in the Multiverse of Madness (2022) (2160p BluRay x265 10bit HDR Tigole).mkv",
-                "Doctor Strange in the Multiverse of Madness",
+                "Doctor Marlow in the Garden of Echoes (2022) (2160p BluRay x265 10bit HDR GRP).mkv",
+                "Doctor Marlow in the Garden of Echoes",
                 "2022",
             ),
             (
-                "Dune.Part.Two.2024.REPACK.4K.HDR.DV.2160p.BDRemux Ita Eng x265-NAHOMkv.mkv",
-                "Dune Part Two",
+                "Tide.Part.Two.2024.REPACK.4K.HDR.DV.2160p.BDRemux Ita Eng x265-GRPkv.mkv",
+                "Tide Part Two",
                 "2024",
             ),
-            ("Eternals.2021.REPACK.2160p.WEB-DL.DDP5.1.Atmos.HDR.HEVC-EVO.mkv", "Eternals", "2021"),
+            ("Ancients.2021.REPACK.2160p.WEB-DL.DDP5.1.Atmos.HDR.HEVC-GRP.mkv", "Ancients", "2021"),
             (
-                "Loki - S01.E02 - The Variant 2160p UHD BDRip DV HDR10 x265 TrueHD Atmos 7.1 Kira [SEV].mkv",
-                "Loki",
-                "Season 1, episode 2: The Variant",
+                "Kestrel - S01.E02 - The Double 2160p UHD BDRip DV HDR10 x265 TrueHD Atmos 7.1 Ko [GRP].mkv",
+                "Kestrel",
+                "Season 1, episode 2: The Double",
             ),
             (
-                "Loki - S01.E06 - For All Time. Always. 2160p UHD BDRip DV HDR10 x265 TrueHD Atmos 7.1 Kira [SEV].mkv",
-                "Loki",
-                "Season 1, episode 6: For All Time. Always.",
+                "Kestrel - S01.E06 - For All Winds. Always. 2160p UHD BDRip DV HDR10 x265 TrueHD Atmos 7.1 Ko [GRP].mkv",
+                "Kestrel",
+                "Season 1, episode 6: For All Winds. Always.",
             ),
             (
-                "What.If.S01E02.T’Challa.Became.a.Star-Lord.2160p.10bit.DSNP.WEB-DL.DDP5.1.HEVC-Vyndros.mkv",
-                "What If",
-                "Season 1, episode 2: T’Challa Became a Star-Lord",
+                "Just.Suppose.S01E02.O’Dara.Became.a.Sea-Captain.2160p.10bit.WEB-DL.DDP5.1.HEVC-GRP.mkv",
+                "Just Suppose",
+                "Season 1, episode 2: O’Dara Became a Sea-Captain",
             ),
             (
-                "Moon.Knight.S01E03.The.Friendly.Type.2160p.10bit.DSNP.WEB-DL.DDP5.1.HEVC-Vyndros.mkv",
-                "Moon Knight",
-                "Season 1, episode 3: The Friendly Type",
+                "Night.Heron.S01E03.The.Quiet.Type.2160p.10bit.WEB-DL.DDP5.1.HEVC-GRP.mkv",
+                "Night Heron",
+                "Season 1, episode 3: The Quiet Type",
             ),
             (
-                "Shang-Chi and the Legend of the Ten Rings (2021) 2160p 4K UHD HDR10 DV Blu-ray REMUX Dual Audio [Hindi + English] ESub ~ RemuxDoc.mkv",
-                "Shang-Chi and the Legend of the Ten Rings",
+                "Shen-Lo and the Legend of the Nine Bells (2021) 2160p 4K UHD HDR10 DV Blu-ray REMUX Dual Audio [Hindi + English] ESub ~ GRP.mkv",
+                "Shen-Lo and the Legend of the Nine Bells",
                 "2021",
             ),
             (
-                "Spider-Man - No Way Home (2021) (2160p BluRay x265 10bit HDR Tigole).mkv",
-                "Spider-Man - No Way Home",
+                "Paper-Man - The Long Road (2021) (2160p BluRay x265 10bit HDR GRP).mkv",
+                "Paper-Man - The Long Road",
                 "2021",
             ),
             (
-                "Spider-Man Far from Home 2019 2160p UHD BDRip HEVC 10bit DV HDR TrueHD.7.1 Atmos MUSHR00M.mkv",
-                "Spider-Man Far from Home",
+                "Paper-Man Far from Shore 2019 2160p UHD BDRip HEVC 10bit DV HDR TrueHD.7.1 Atmos GRP.mkv",
+                "Paper-Man Far from Shore",
                 "2019",
             ),
             (
-                "Spider-Man.Homecoming.2017.2160p.UHD.BluRay.REMUX.DV.P7.HDR.MULTi[Ben The Men].mkv",
-                "Spider-Man Homecoming",
+                "Paper-Man.Reunion.2017.2160p.UHD.BluRay.REMUX.DV.P7.HDR.MULTi[GRP].mkv",
+                "Paper-Man Reunion",
                 "2017",
             ),
             (
-                "WandaVision.S01E01.2160p.WEB-DL.DDP5.1.Atmos.HDR.x265-TOMMY.mkv",
-                "WandaVision",
+                "MaraVision.S01E01.2160p.WEB-DL.DDP5.1.Atmos.HDR.x265-GRP.mkv",
+                "MaraVision",
                 "Season 1, episode 1",
             ),
             (
-                "WandaVision.S01E05.Episode.5.HDR.2160p.WEB-DL.DDP.5.1.x265-TOMMY.mkv",
-                "WandaVision",
+                "MaraVision.S01E05.Episode.5.HDR.2160p.WEB-DL.DDP.5.1.x265-GRP.mkv",
+                "MaraVision",
                 "Season 1, episode 5",
             ),
             (
-                "WandaVision.S01E06.All-New.Halloween.Spooktacular.HDR.2160p.WEB-DL.DDP.5.1.x265-TOMMY.mkv",
-                "WandaVision",
-                "Season 1, episode 6: All-New Halloween Spooktacular",
+                "MaraVision.S01E06.All-New.Harvest.Spectacular.HDR.2160p.WEB-DL.DDP.5.1.x265-GRP.mkv",
+                "MaraVision",
+                "Season 1, episode 6: All-New Harvest Spectacular",
             ),
-            ("WandaVision.S01E09.HDR.2160p.WEB-DL.DDP.5.1.x265-TOMMY.mkv", "WandaVision", "Season 1, episode 9"),
+            ("MaraVision.S01E09.HDR.2160p.WEB-DL.DDP.5.1.x265-GRP.mkv", "MaraVision", "Season 1, episode 9"),
         ] {
             check(path, title, Some(subtitle));
         }
@@ -325,8 +325,8 @@ mod tests {
 
     #[test]
     fn a_bare_episode_takes_its_title_from_the_folder() {
-        check("/v/Loki - Season 01 [2021] 2160p UHD/S01E02.mkv", "Loki", Some("Season 1, episode 2"));
+        check("/v/Kestrel - Season 01 [2021] 2160p UHD/S01E02.mkv", "Kestrel", Some("Season 1, episode 2"));
         check("/v/The Wire/Season 2/Episode 5.mkv", "The Wire", Some("Season 2, episode 5"));
-        check("/v/WandaVision.S01.COMPLETE.HDR/S01E03.mkv", "WandaVision", Some("Season 1, episode 3"));
+        check("/v/MaraVision.S01.COMPLETE.HDR/S01E03.mkv", "MaraVision", Some("Season 1, episode 3"));
     }
 }

@@ -63,7 +63,7 @@ fn title(asked: &Asked, entry: &Entry) -> bool {
     std::iter::once(&entry.title).chain(&entry.names).any(|name| plain(name) == wanted)
 }
 
-/// A title without anything people write differently: "Spider-Man" and "spiderman", "Part Two" and "Part II".
+/// A title without anything people write differently: "Paper-Man" and "paperman", "Part Two" and "Part II".
 pub fn plain(title: &str) -> String {
     let title = title.to_lowercase().replace('&', " and ").replace(['\'', '’', '.'], "");
     let words: Vec<&str> = title.split(|c: char| !c.is_alphanumeric()).filter(|word| !word.is_empty()).collect();

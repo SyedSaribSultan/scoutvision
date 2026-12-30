@@ -66,7 +66,7 @@ fn is_film(page: &Value) -> bool {
     has(&["film", "movie"]) && !has(&["series", "franchise", "soundtrack", "album", "song", "score", "trilogy", "character", "list", "festival", "awards", "actor", "actress", "director"])
 }
 
-/// "Dune (2021 film)" is only called that to tell it from the others.
+/// "Tide (2021 film)" is only called that to tell it from the others.
 fn name_of(page: &Value) -> String {
     let title = page["title"].as_str().unwrap_or_default();
     title.rsplit_once(" (").filter(|(_, rest)| rest.ends_with("film)")).map_or(title, |(name, _)| name).to_owned()

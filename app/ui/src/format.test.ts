@@ -79,7 +79,7 @@ test('the truth about the sound: a lossless Atmos track without its heights says
 })
 
 test('files and folders', () => {
-  expect(folderName('/Users/someone/Movies/What If/a.mkv')).toBe('Movies / What If')
+  expect(folderName('/Users/someone/Movies/Just Suppose/a.mkv')).toBe('Movies / Just Suppose')
   expect(folderName('/Volumes/Films/a.mkv')).toBe('Films')
   expect(folderName('C:\\Users\\someone\\Downloads\\Movies & TV\\a.mkv')).toBe('Downloads / Movies & TV')
   expect(folderName('D:\\Films\\a.mkv')).toBe('D: / Films')

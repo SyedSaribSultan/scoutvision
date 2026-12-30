@@ -2,7 +2,7 @@
 # Checks app/engine-apple by playing real films, silent and off the screen, through the C functions only.
 # Three films at a time, about two minutes for each three. Needs mediainfo, and app/ui installed for the contract check.
 #
-#   checks/engine/run.sh               the five films below, then heights and the odd cases
+#   checks/engine/run.sh               the films named in checks/engine/films.local, then heights and the odd cases
 #   checks/engine/run.sh FILM.mkv ...  other films
 #   KEEP=1 checks/engine/run.sh        keeps the temporary folder: every event, the engine's log, the pictures
 set -e
@@ -14,8 +14,10 @@ films=("$@")
 if [ $# -eq 0 ]; then
   # Between them: TrueHD Atmos, DTS-HD MA, Dolby Digital Plus Atmos, AAC, PGS, VobSub, SRT, and
   # Dolby Vision 7 and 8, HDR10 and SDR.
-  # Looked for in every folder, because the owner moves them.
-  for name in 'Shang-Chi*' 'Dune.Part.Two*' 'Spider-Man.Homecoming*' '*No Way Home*' 'What.If.S01E01*'; do
+  # films.local holds one file name pattern a line, without ".mkv". It is not committed: each computer has its own films.
+  # Looked for in every folder of Downloads, because films get moved. Heights uses the first, the odd cases the last.
+  [ -f $HERE/films.local ] || { echo "Name the films: checks/engine/run.sh FILM.mkv ..., or list them in checks/engine/films.local"; exit 1; }
+  for name in ${(f)"$(<$HERE/films.local)"}; do
     found=(~/Downloads/**/$~name.mkv(N))
     [ -n "$found" ] && films+=("$found[1]") || { echo "FAILED  no film named $name in ~/Downloads"; exit 1; }
   done

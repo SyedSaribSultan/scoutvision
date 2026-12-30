@@ -1,6 +1,6 @@
 [
   {
-   "names": ["Doctor Strange in the Multiverse of Madness (2022) (2160p BluRay x265 10bit HDR Tigole).mkv"],
+   "names": ["Doctor Marlow in the Garden of Echoes (2022) (2160p BluRay x265 10bit HDR GRP).mkv"],
    "probe": {"duration": 7591.23, "picture": {"width": 3840, "height": 1608, "frameRate": 23.976, "bitDepth": 10, "codec": "hevc", "source": "hdr10", "dolbyVisionProfile": null, "shown": "hdr10"}, "chapters": [],
     "audio": [
       {"id": 1, "title": null, "language": "en", "codec": "aac", "profile": null, "channels": 8, "objects": null, "isDefault": true, "isCommentary": false, "isDescription": false}
@@ -22,7 +22,7 @@
     ]}
   },
   {
-   "names": ["Dune.Part.Two.2024.REPACK.4K.HDR.DV.2160p.BDRemux Ita Eng x265-NAHOMkv.mkv"],
+   "names": ["Tide.Part.Two.2024.REPACK.4K.HDR.DV.2160p.BDRemux Ita Eng x265-GRPkv.mkv"],
    "probe": {"duration": 10015.256, "picture": {"width": 3840, "height": 2160, "frameRate": 23.976, "bitDepth": 10, "codec": "hevc", "source": "dolbyVision", "dolbyVisionProfile": "7", "shown": "dolbyVision"}, "chapters": [],
     "audio": [
       {"id": 1, "title": null, "language": "en", "codec": "truehd", "profile": null, "channels": 8, "objects": "atmos", "isDefault": true, "isCommentary": false, "isDescription": false},
@@ -37,7 +37,7 @@
     ]}
   },
   {
-   "names": ["Eternals.2021.REPACK.2160p.WEB-DL.DDP5.1.Atmos.HDR.HEVC-EVO.mkv"],
+   "names": ["Ancients.2021.REPACK.2160p.WEB-DL.DDP5.1.Atmos.HDR.HEVC-GRP.mkv"],
    "probe": {"duration": 9350.304, "picture": {"width": 3840, "height": 1608, "frameRate": 23.976, "bitDepth": 10, "codec": "hevc", "source": "hdr10", "dolbyVisionProfile": null, "shown": "hdr10"}, "chapters": [],
     "audio": [
       {"id": 1, "title": "English", "language": "en", "codec": "eac3", "profile": null, "channels": 6, "objects": "atmos", "isDefault": false, "isCommentary": false, "isDescription": false}
@@ -45,14 +45,14 @@
     "subtitles": []}
   },
   {
-   "names": ["Loki - S01.E03 - Lamentis 2160p UHD BDRip DV HDR10 x265 TrueHD Atmos 7.1 Kira [SEV].mkv"],
+   "names": ["Kestrel - S01.E03 - Low Water 2160p UHD BDRip DV HDR10 x265 TrueHD Atmos 7.1 Ko [GRP].mkv"],
    "probe": {"duration": 2460.625, "picture": {"width": 3840, "height": 2160, "frameRate": 23.976, "bitDepth": 10, "codec": "hevc", "source": "dolbyVision", "dolbyVisionProfile": "8", "shown": "dolbyVision"}, "chapters": [],
     "audio": [
       {"id": 1, "title": "English BD TrueHD Atmos 7.1 @ 3513 Kbps", "language": "en", "codec": "truehd", "profile": null, "channels": 8, "objects": "atmos", "isDefault": true, "isCommentary": false, "isDescription": false},
       {"id": 2, "title": "English BD AC-3 DD 5.1 @ 640 Kbps", "language": "en", "codec": "ac3", "profile": null, "channels": 6, "objects": null, "isDefault": false, "isCommentary": false, "isDescription": false}
     ],
     "subtitles": [
-      {"id": 3, "title": "English SDH ASS | SEVSubs", "language": "en", "codec": "ass", "kind": "text", "isDefault": false, "isForced": false, "isHearingImpaired": false, "isExternal": false},
+      {"id": 3, "title": "English SDH ASS | GRPSubs", "language": "en", "codec": "ass", "kind": "text", "isDefault": false, "isForced": false, "isHearingImpaired": false, "isExternal": false},
       {"id": 4, "title": "English SDH BD PGS Sub", "language": "en", "codec": "hdmv_pgs_subtitle", "kind": "picture", "isDefault": false, "isForced": false, "isHearingImpaired": true, "isExternal": false},
       {"id": 5, "title": "Chinese (Cantonese) SRT", "language": "yue", "codec": "subrip", "kind": "text", "isDefault": false, "isForced": false, "isHearingImpaired": false, "isExternal": false},
       {"id": 6, "title": "Chinese (Simplified) SRT", "language": "zh-Hans", "codec": "subrip", "kind": "text", "isDefault": false, "isForced": false, "isHearingImpaired": false, "isExternal": false},
@@ -78,14 +78,14 @@
     ]}
   },
   {
-   "names": ["Loki - S01.E04 - The Nexus Event 2160p UHD BDRip DV HDR10 x265 TrueHD Atmos 7.1 Kira [SEV].mkv"],
+   "names": ["Kestrel - S01.E04 - The Turning Point 2160p UHD BDRip DV HDR10 x265 TrueHD Atmos 7.1 Ko [GRP].mkv"],
    "probe": {"duration": 2863.82, "picture": {"width": 3840, "height": 2160, "frameRate": 23.976, "bitDepth": 10, "codec": "hevc", "source": "dolbyVision", "dolbyVisionProfile": "8", "shown": "dolbyVision"}, "chapters": [],
     "audio": [
       {"id": 1, "title": "English BD TrueHD Atmos 7.1 @ 3550 Kbps", "language": "en", "codec": "truehd", "profile": null, "channels": 8, "objects": "atmos", "isDefault": true, "isCommentary": false, "isDescription": false},
       {"id": 2, "title": "English BD AC-3 DD 5.1 @ 640 Kbps", "language": "en", "codec": "ac3", "profile": null, "channels": 6, "objects": null, "isDefault": false, "isCommentary": false, "isDescription": false}
     ],
     "subtitles": [
-      {"id": 3, "title": "English SDH ASS | SEVSubs", "language": "en", "codec": "ass", "kind": "text", "isDefault": false, "isForced": false, "isHearingImpaired": false, "isExternal": false},
+      {"id": 3, "title": "English SDH ASS | GRPSubs", "language": "en", "codec": "ass", "kind": "text", "isDefault": false, "isForced": false, "isHearingImpaired": false, "isExternal": false},
       {"id": 4, "title": "English SDH BD PGS Sub", "language": "en", "codec": "hdmv_pgs_subtitle", "kind": "picture", "isDefault": false, "isForced": false, "isHearingImpaired": true, "isExternal": false},
       {"id": 5, "title": "Chinese (Cantonese) SRT", "language": "yue", "codec": "subrip", "kind": "text", "isDefault": false, "isForced": false, "isHearingImpaired": false, "isExternal": false},
       {"id": 6, "title": "Chinese (Simplified) SRT", "language": "zh-Hans", "codec": "subrip", "kind": "text", "isDefault": false, "isForced": false, "isHearingImpaired": false, "isExternal": false},
@@ -111,14 +111,14 @@
     ]}
   },
   {
-   "names": ["Loki - S01.E05 - Journey Into Mystery 2160p UHD BDRip DV HDR10 x265 TrueHD Atmos 7.1 Kira [SEV].mkv"],
+   "names": ["Kestrel - S01.E05 - Into the Fog 2160p UHD BDRip DV HDR10 x265 TrueHD Atmos 7.1 Ko [GRP].mkv"],
    "probe": {"duration": 2912.201, "picture": {"width": 3840, "height": 2160, "frameRate": 23.976, "bitDepth": 10, "codec": "hevc", "source": "dolbyVision", "dolbyVisionProfile": "8", "shown": "dolbyVision"}, "chapters": [],
     "audio": [
       {"id": 1, "title": "English BD TrueHD Atmos 7.1 @ 3737 Kbps", "language": "en", "codec": "truehd", "profile": null, "channels": 8, "objects": "atmos", "isDefault": true, "isCommentary": false, "isDescription": false},
       {"id": 2, "title": "English BD AC-3 DD 5.1 @ 640 Kbps", "language": "en", "codec": "ac3", "profile": null, "channels": 6, "objects": null, "isDefault": false, "isCommentary": false, "isDescription": false}
     ],
     "subtitles": [
-      {"id": 3, "title": "English SDH ASS | SEVSubs", "language": "en", "codec": "ass", "kind": "text", "isDefault": false, "isForced": false, "isHearingImpaired": false, "isExternal": false},
+      {"id": 3, "title": "English SDH ASS | GRPSubs", "language": "en", "codec": "ass", "kind": "text", "isDefault": false, "isForced": false, "isHearingImpaired": false, "isExternal": false},
       {"id": 4, "title": "English SDH BD PGS Sub", "language": "en", "codec": "hdmv_pgs_subtitle", "kind": "picture", "isDefault": false, "isForced": false, "isHearingImpaired": true, "isExternal": false},
       {"id": 5, "title": "Chinese (Cantonese) SRT", "language": "yue", "codec": "subrip", "kind": "text", "isDefault": false, "isForced": false, "isHearingImpaired": false, "isExternal": false},
       {"id": 6, "title": "Chinese (Simplified) SRT", "language": "zh-Hans", "codec": "subrip", "kind": "text", "isDefault": false, "isForced": false, "isHearingImpaired": false, "isExternal": false},
@@ -144,14 +144,14 @@
     ]}
   },
   {
-   "names": ["Loki - S01.E06 - For All Time. Always. 2160p UHD BDRip DV HDR10 x265 TrueHD Atmos 7.1 Kira [SEV].mkv"],
+   "names": ["Kestrel - S01.E06 - For All Winds. Always. 2160p UHD BDRip DV HDR10 x265 TrueHD Atmos 7.1 Ko [GRP].mkv"],
    "probe": {"duration": 2725.014, "picture": {"width": 3840, "height": 2160, "frameRate": 23.976, "bitDepth": 10, "codec": "hevc", "source": "dolbyVision", "dolbyVisionProfile": "8", "shown": "dolbyVision"}, "chapters": [],
     "audio": [
       {"id": 1, "title": "English BD TrueHD Atmos 7.1 @ 3746 Kbps", "language": "en", "codec": "truehd", "profile": null, "channels": 8, "objects": "atmos", "isDefault": true, "isCommentary": false, "isDescription": false},
       {"id": 2, "title": "English BD AC-3 DD 5.1 @ 640 Kbps", "language": "en", "codec": "ac3", "profile": null, "channels": 6, "objects": null, "isDefault": false, "isCommentary": false, "isDescription": false}
     ],
     "subtitles": [
-      {"id": 3, "title": "English SDH ASS | SEVSubs", "language": "en", "codec": "ass", "kind": "text", "isDefault": false, "isForced": false, "isHearingImpaired": false, "isExternal": false},
+      {"id": 3, "title": "English SDH ASS | GRPSubs", "language": "en", "codec": "ass", "kind": "text", "isDefault": false, "isForced": false, "isHearingImpaired": false, "isExternal": false},
       {"id": 4, "title": "English SDH BD PGS Sub", "language": "en", "codec": "hdmv_pgs_subtitle", "kind": "picture", "isDefault": false, "isForced": false, "isHearingImpaired": true, "isExternal": false},
       {"id": 5, "title": "Chinese (Cantonese) SRT", "language": "yue", "codec": "subrip", "kind": "text", "isDefault": false, "isForced": false, "isHearingImpaired": false, "isExternal": false},
       {"id": 6, "title": "Chinese (Simplified) SRT", "language": "zh-Hans", "codec": "subrip", "kind": "text", "isDefault": false, "isForced": false, "isHearingImpaired": false, "isExternal": false},
@@ -177,7 +177,7 @@
     ]}
   },
   {
-   "names": ["What.If.S01E01.Captain.Carter.Were.The.First.Avenger.2160p.10bit.DSNP.WEB-DL.DDP5.1.HEVC-Vyndros.mkv", "What.If.S01E02.T’Challa.Became.a.Star-Lord.2160p.10bit.DSNP.WEB-DL.DDP5.1.HEVC-Vyndros.mkv", "What.If.S01E03.The.World.Lost.its.Mightiest.Heroes.2160p.10bit.DSNP.WEB-DL.DDP5.1.HEVC-Vyndros.mkv", "What.If.S01E04.Doctor.Strange.Lost.His.Heart.Instead.of.His.Hands.2160p.10bit.DSNP.WEB-DL.DDP5.1.HEVC-Vyndros.mkv", "What.If.S01E05.Zombies.2160p.10bit.DSNP.WEB-DL.DDP5.1.HEVC-Vyndros.mkv", "What.If.S01E06.Killmonger.Rescued.Tony.Stark.2160p.10bit.DSNP.WEB-DL.DDP5.1.HEVC-Vyndros.mkv", "What.If.S01E07.Thor.Was.An.Only.Child.2160p.10bit.DSNP.WEB-DL.DDP5.1.HEVC-Vyndros.mkv", "What.If.S01E08.Ultron.Won.2160p.10bit.DSNP.WEB-DL.DDP5.1.HEVC-Vyndros.mkv", "What.If.S01E09.The.Watcher.Broke.His.Oath.2160p.10bit.DSNP.WEB-DL.DDP5.1.HEVC-Vyndros.mkv", "Moon.Knight.S01E01.The.Goldfish.Problem.2160p.10bit.DSNP.WEB-DL.DDP5.1.HEVC-Vyndros.mkv", "Moon.Knight.S01E02.Summon.the.Suit.2160p.10bit.DSNP.WEB-DL.DDP5.1.HEVC-Vyndros.mkv", "Moon.Knight.S01E03.The.Friendly.Type.2160p.10bit.DSNP.WEB-DL.DDP5.1.HEVC-Vyndros.mkv", "Moon.Knight.S01E04.The.Tomb.2160p.10bit.DSNP.WEB-DL.DDP5.1.HEVC-Vyndros.mkv", "Moon.Knight.S01E05.Asylum.2160p.10bit.DSNP.WEB-DL.DDP5.1.HEVC-Vyndros.mkv", "Moon.Knight.S01E06.Gods.and.Monsters.2160p.10bit.DSNP.WEB-DL.DDP5.1.HEVC-Vyndros.mkv"],
+   "names": ["Just.Suppose.S01E01.The.Keeper.Were.The.First.Diver.2160p.10bit.WEB-DL.DDP5.1.HEVC-GRP.mkv", "Just.Suppose.S01E02.O’Dara.Became.a.Sea-Captain.2160p.10bit.WEB-DL.DDP5.1.HEVC-GRP.mkv", "Just.Suppose.S01E03.The.Town.Lost.its.Oldest.Bells.2160p.10bit.WEB-DL.DDP5.1.HEVC-GRP.mkv", "Just.Suppose.S01E04.Doctor.Marlow.Lost.His.Map.Instead.of.His.Keys.2160p.10bit.WEB-DL.DDP5.1.HEVC-GRP.mkv", "Just.Suppose.S01E05.Fog.2160p.10bit.WEB-DL.DDP5.1.HEVC-GRP.mkv", "Just.Suppose.S01E06.Orla.Rescued.Peter.Vale.2160p.10bit.WEB-DL.DDP5.1.HEVC-GRP.mkv", "Just.Suppose.S01E07.Vale.Was.An.Only.Child.2160p.10bit.WEB-DL.DDP5.1.HEVC-GRP.mkv", "Just.Suppose.S01E08.Winter.Won.2160p.10bit.WEB-DL.DDP5.1.HEVC-GRP.mkv", "Just.Suppose.S01E09.The.Keeper.Broke.His.Word.2160p.10bit.WEB-DL.DDP5.1.HEVC-GRP.mkv", "Night.Heron.S01E01.The.Sparrow.Problem.2160p.10bit.WEB-DL.DDP5.1.HEVC-GRP.mkv", "Night.Heron.S01E02.Mend.the.Sail.2160p.10bit.WEB-DL.DDP5.1.HEVC-GRP.mkv", "Night.Heron.S01E03.The.Quiet.Type.2160p.10bit.WEB-DL.DDP5.1.HEVC-GRP.mkv", "Night.Heron.S01E04.The.Cellar.2160p.10bit.WEB-DL.DDP5.1.HEVC-GRP.mkv", "Night.Heron.S01E05.Harbour.2160p.10bit.WEB-DL.DDP5.1.HEVC-GRP.mkv", "Night.Heron.S01E06.Tides.and.Stones.2160p.10bit.WEB-DL.DDP5.1.HEVC-GRP.mkv"],
    "probe": {"duration": 1875.936, "picture": {"width": 3840, "height": 1744, "frameRate": 24.0, "bitDepth": 10, "codec": "hevc", "source": "sdr", "dolbyVisionProfile": null, "shown": "sdr"}, "chapters": [],
     "audio": [
       {"id": 1, "title": null, "language": "en", "codec": "eac3", "profile": null, "channels": 6, "objects": "atmos", "isDefault": false, "isCommentary": false, "isDescription": false}
@@ -188,13 +188,13 @@
     ]}
   },
   {
-   "names": ["Shang-Chi and the Legend of the Ten Rings (2021) 2160p 4K UHD HDR10 DV Blu-ray REMUX Dual Audio [Hindi + English] ESub ~ RemuxDoc.mkv"],
+   "names": ["Shen-Lo and the Legend of the Nine Bells (2021) 2160p 4K UHD HDR10 DV Blu-ray REMUX Dual Audio [Hindi + English] ESub ~ GRP.mkv"],
    "probe": {"duration": 7940.704, "picture": {"width": 3840, "height": 2160, "frameRate": 23.976, "bitDepth": 10, "codec": "hevc", "source": "dolbyVision", "dolbyVisionProfile": "8", "shown": "dolbyVision"}, "chapters": [],
     "audio": [
-      {"id": 1, "title": "AC-3 5.1~ RemuxDoc", "language": "hi", "codec": "ac3", "profile": null, "channels": 6, "objects": null, "isDefault": true, "isCommentary": false, "isDescription": false},
-      {"id": 2, "title": "E-AC-3 5.1 ~ RemuxDoc", "language": "hi", "codec": "eac3", "profile": null, "channels": 6, "objects": null, "isDefault": true, "isCommentary": false, "isDescription": false},
-      {"id": 3, "title": "TrueHD Atmos 7.1 ~ RemuxDoc", "language": "en", "codec": "truehd", "profile": null, "channels": 8, "objects": "atmos", "isDefault": false, "isCommentary": false, "isDescription": false},
-      {"id": 4, "title": "AC-3 5.1 ~ RemuxDoc", "language": "en", "codec": "ac3", "profile": null, "channels": 6, "objects": null, "isDefault": false, "isCommentary": false, "isDescription": false}
+      {"id": 1, "title": "AC-3 5.1~ GRP", "language": "hi", "codec": "ac3", "profile": null, "channels": 6, "objects": null, "isDefault": true, "isCommentary": false, "isDescription": false},
+      {"id": 2, "title": "E-AC-3 5.1 ~ GRP", "language": "hi", "codec": "eac3", "profile": null, "channels": 6, "objects": null, "isDefault": true, "isCommentary": false, "isDescription": false},
+      {"id": 3, "title": "TrueHD Atmos 7.1 ~ GRP", "language": "en", "codec": "truehd", "profile": null, "channels": 8, "objects": "atmos", "isDefault": false, "isCommentary": false, "isDescription": false},
+      {"id": 4, "title": "AC-3 5.1 ~ GRP", "language": "en", "codec": "ac3", "profile": null, "channels": 6, "objects": null, "isDefault": false, "isCommentary": false, "isDescription": false}
     ],
     "subtitles": [
       {"id": 5, "title": "forced", "language": "en", "codec": "subrip", "kind": "text", "isDefault": false, "isForced": true, "isHearingImpaired": false, "isExternal": false},
@@ -203,7 +203,7 @@
     ]}
   },
   {
-   "names": ["Spider-Man - No Way Home (2021) (2160p BluRay x265 10bit HDR Tigole).mkv"],
+   "names": ["Paper-Man - The Long Road (2021) (2160p BluRay x265 10bit HDR GRP).mkv"],
    "probe": {"duration": 8889.897, "picture": {"width": 3840, "height": 1608, "frameRate": 23.976, "bitDepth": 10, "codec": "hevc", "source": "hdr10", "dolbyVisionProfile": null, "shown": "hdr10"}, "chapters": [],
     "audio": [
       {"id": 1, "title": null, "language": "en", "codec": "aac", "profile": null, "channels": 8, "objects": null, "isDefault": true, "isCommentary": false, "isDescription": false}
@@ -219,7 +219,7 @@
     ]}
   },
   {
-   "names": ["Spider-Man Far from Home 2019 2160p UHD BDRip HEVC 10bit DV HDR TrueHD.7.1 Atmos MUSHR00M.mkv"],
+   "names": ["Paper-Man Far from Shore 2019 2160p UHD BDRip HEVC 10bit DV HDR TrueHD.7.1 Atmos GRP.mkv"],
    "probe": {"duration": 7763.757, "picture": {"width": 3840, "height": 1604, "frameRate": 23.976, "bitDepth": 10, "codec": "hevc", "source": "dolbyVision", "dolbyVisionProfile": "8", "shown": "dolbyVision"}, "chapters": [],
     "audio": [
       {"id": 1, "title": "Dolby TrueHD.7.1 with Dolby Atmos", "language": "en", "codec": "truehd", "profile": null, "channels": 8, "objects": "atmos", "isDefault": true, "isCommentary": false, "isDescription": false},
@@ -234,69 +234,69 @@
     ]}
   },
   {
-   "names": ["Spider-Man.Homecoming.2017.2160p.UHD.BluRay.REMUX.DV.P7.HDR.MULTi[Ben The Men].mkv"],
+   "names": ["Paper-Man.Reunion.2017.2160p.UHD.BluRay.REMUX.DV.P7.HDR.MULTi[GRP].mkv"],
    "probe": {"duration": 8008.064, "picture": {"width": 3840, "height": 2160, "frameRate": 23.976, "bitDepth": 10, "codec": "hevc", "source": "dolbyVision", "dolbyVisionProfile": "7", "shown": "dolbyVision"}, "chapters": [],
     "audio": [
-      {"id": 1, "title": "BTM TrueHD Atmos", "language": "en", "codec": "truehd", "profile": null, "channels": 8, "objects": "atmos", "isDefault": true, "isCommentary": false, "isDescription": false},
-      {"id": 2, "title": "BTM DTS-HD Master", "language": "en", "codec": "dts", "profile": "DTS-HD MA", "channels": 6, "objects": null, "isDefault": false, "isCommentary": false, "isDescription": false},
-      {"id": 3, "title": "BTM DD 5.1", "language": "en", "codec": "ac3", "profile": null, "channels": 6, "objects": null, "isDefault": false, "isCommentary": false, "isDescription": false},
-      {"id": 4, "title": "BTM DD 5.1", "language": "es", "codec": "ac3", "profile": null, "channels": 6, "objects": null, "isDefault": false, "isCommentary": false, "isDescription": false},
-      {"id": 5, "title": "BTM DTS-HD Master", "language": "fr", "codec": "dts", "profile": "DTS-HD MA", "channels": 6, "objects": null, "isDefault": false, "isCommentary": false, "isDescription": false},
-      {"id": 6, "title": "BTM DD 5.1", "language": "fr", "codec": "ac3", "profile": null, "channels": 6, "objects": null, "isDefault": false, "isCommentary": false, "isDescription": false},
-      {"id": 7, "title": "BTM DTS-HD Master", "language": "de", "codec": "dts", "profile": "DTS-HD MA", "channels": 6, "objects": null, "isDefault": false, "isCommentary": false, "isDescription": false},
-      {"id": 8, "title": "BTM DD 5.1", "language": "de", "codec": "ac3", "profile": null, "channels": 6, "objects": null, "isDefault": false, "isCommentary": false, "isDescription": false},
-      {"id": 9, "title": "BTM DTS-HD Master", "language": "it", "codec": "dts", "profile": "DTS-HD MA", "channels": 6, "objects": null, "isDefault": false, "isCommentary": false, "isDescription": false},
-      {"id": 10, "title": "BTM DD 5.1", "language": "it", "codec": "ac3", "profile": null, "channels": 6, "objects": null, "isDefault": false, "isCommentary": false, "isDescription": false},
-      {"id": 11, "title": "BTM DD 5.1", "language": "ru", "codec": "ac3", "profile": null, "channels": 6, "objects": null, "isDefault": false, "isCommentary": false, "isDescription": false},
-      {"id": 12, "title": "BTM DD 5.1", "language": "th", "codec": "ac3", "profile": null, "channels": 6, "objects": null, "isDefault": false, "isCommentary": false, "isDescription": false},
-      {"id": 13, "title": "BTM DD 5.1", "language": "uk", "codec": "ac3", "profile": null, "channels": 6, "objects": null, "isDefault": false, "isCommentary": false, "isDescription": false}
+      {"id": 1, "title": "GRP TrueHD Atmos", "language": "en", "codec": "truehd", "profile": null, "channels": 8, "objects": "atmos", "isDefault": true, "isCommentary": false, "isDescription": false},
+      {"id": 2, "title": "GRP DTS-HD Master", "language": "en", "codec": "dts", "profile": "DTS-HD MA", "channels": 6, "objects": null, "isDefault": false, "isCommentary": false, "isDescription": false},
+      {"id": 3, "title": "GRP DD 5.1", "language": "en", "codec": "ac3", "profile": null, "channels": 6, "objects": null, "isDefault": false, "isCommentary": false, "isDescription": false},
+      {"id": 4, "title": "GRP DD 5.1", "language": "es", "codec": "ac3", "profile": null, "channels": 6, "objects": null, "isDefault": false, "isCommentary": false, "isDescription": false},
+      {"id": 5, "title": "GRP DTS-HD Master", "language": "fr", "codec": "dts", "profile": "DTS-HD MA", "channels": 6, "objects": null, "isDefault": false, "isCommentary": false, "isDescription": false},
+      {"id": 6, "title": "GRP DD 5.1", "language": "fr", "codec": "ac3", "profile": null, "channels": 6, "objects": null, "isDefault": false, "isCommentary": false, "isDescription": false},
+      {"id": 7, "title": "GRP DTS-HD Master", "language": "de", "codec": "dts", "profile": "DTS-HD MA", "channels": 6, "objects": null, "isDefault": false, "isCommentary": false, "isDescription": false},
+      {"id": 8, "title": "GRP DD 5.1", "language": "de", "codec": "ac3", "profile": null, "channels": 6, "objects": null, "isDefault": false, "isCommentary": false, "isDescription": false},
+      {"id": 9, "title": "GRP DTS-HD Master", "language": "it", "codec": "dts", "profile": "DTS-HD MA", "channels": 6, "objects": null, "isDefault": false, "isCommentary": false, "isDescription": false},
+      {"id": 10, "title": "GRP DD 5.1", "language": "it", "codec": "ac3", "profile": null, "channels": 6, "objects": null, "isDefault": false, "isCommentary": false, "isDescription": false},
+      {"id": 11, "title": "GRP DD 5.1", "language": "ru", "codec": "ac3", "profile": null, "channels": 6, "objects": null, "isDefault": false, "isCommentary": false, "isDescription": false},
+      {"id": 12, "title": "GRP DD 5.1", "language": "th", "codec": "ac3", "profile": null, "channels": 6, "objects": null, "isDefault": false, "isCommentary": false, "isDescription": false},
+      {"id": 13, "title": "GRP DD 5.1", "language": "uk", "codec": "ac3", "profile": null, "channels": 6, "objects": null, "isDefault": false, "isCommentary": false, "isDescription": false}
     ],
     "subtitles": [
-      {"id": 14, "title": "BTM FRC", "language": "en", "codec": "hdmv_pgs_subtitle", "kind": "picture", "isDefault": false, "isForced": false, "isHearingImpaired": false, "isExternal": false},
-      {"id": 15, "title": "BTM", "language": "en", "codec": "hdmv_pgs_subtitle", "kind": "picture", "isDefault": false, "isForced": false, "isHearingImpaired": false, "isExternal": false},
-      {"id": 16, "title": "BTM SDH", "language": "en", "codec": "hdmv_pgs_subtitle", "kind": "picture", "isDefault": false, "isForced": false, "isHearingImpaired": true, "isExternal": false},
-      {"id": 17, "title": "BTM LA", "language": "es", "codec": "hdmv_pgs_subtitle", "kind": "picture", "isDefault": false, "isForced": false, "isHearingImpaired": false, "isExternal": false},
-      {"id": 18, "title": "BTM ES", "language": "es", "codec": "hdmv_pgs_subtitle", "kind": "picture", "isDefault": false, "isForced": false, "isHearingImpaired": false, "isExternal": false},
-      {"id": 19, "title": "BTM BR", "language": "pt", "codec": "hdmv_pgs_subtitle", "kind": "picture", "isDefault": false, "isForced": false, "isHearingImpaired": false, "isExternal": false},
-      {"id": 20, "title": "BTM PT", "language": "pt", "codec": "hdmv_pgs_subtitle", "kind": "picture", "isDefault": false, "isForced": false, "isHearingImpaired": false, "isExternal": false},
-      {"id": 21, "title": "BTM", "language": "ar", "codec": "hdmv_pgs_subtitle", "kind": "picture", "isDefault": false, "isForced": false, "isHearingImpaired": false, "isExternal": false},
-      {"id": 22, "title": "BTM", "language": "bg", "codec": "hdmv_pgs_subtitle", "kind": "picture", "isDefault": false, "isForced": false, "isHearingImpaired": false, "isExternal": false},
-      {"id": 23, "title": "BTM", "language": "hr", "codec": "hdmv_pgs_subtitle", "kind": "picture", "isDefault": false, "isForced": false, "isHearingImpaired": false, "isExternal": false},
-      {"id": 24, "title": "BTM", "language": "cs", "codec": "hdmv_pgs_subtitle", "kind": "picture", "isDefault": false, "isForced": false, "isHearingImpaired": false, "isExternal": false},
-      {"id": 25, "title": "BTM", "language": "da", "codec": "hdmv_pgs_subtitle", "kind": "picture", "isDefault": false, "isForced": false, "isHearingImpaired": false, "isExternal": false},
-      {"id": 26, "title": "BTM", "language": "nl", "codec": "hdmv_pgs_subtitle", "kind": "picture", "isDefault": false, "isForced": false, "isHearingImpaired": false, "isExternal": false},
-      {"id": 27, "title": "BTM", "language": "et", "codec": "hdmv_pgs_subtitle", "kind": "picture", "isDefault": false, "isForced": false, "isHearingImpaired": false, "isExternal": false},
-      {"id": 28, "title": "BTM", "language": "fi", "codec": "hdmv_pgs_subtitle", "kind": "picture", "isDefault": false, "isForced": false, "isHearingImpaired": false, "isExternal": false},
-      {"id": 29, "title": "BTM", "language": "fr", "codec": "hdmv_pgs_subtitle", "kind": "picture", "isDefault": false, "isForced": false, "isHearingImpaired": false, "isExternal": false},
-      {"id": 30, "title": "BTM", "language": "de", "codec": "hdmv_pgs_subtitle", "kind": "picture", "isDefault": false, "isForced": false, "isHearingImpaired": false, "isExternal": false},
-      {"id": 31, "title": "BTM", "language": "el", "codec": "hdmv_pgs_subtitle", "kind": "picture", "isDefault": false, "isForced": false, "isHearingImpaired": false, "isExternal": false},
-      {"id": 32, "title": "BTM", "language": "hu", "codec": "hdmv_pgs_subtitle", "kind": "picture", "isDefault": false, "isForced": false, "isHearingImpaired": false, "isExternal": false},
-      {"id": 33, "title": "BTM", "language": "is", "codec": "hdmv_pgs_subtitle", "kind": "picture", "isDefault": false, "isForced": false, "isHearingImpaired": false, "isExternal": false},
-      {"id": 34, "title": "BTM", "language": "id", "codec": "hdmv_pgs_subtitle", "kind": "picture", "isDefault": false, "isForced": false, "isHearingImpaired": false, "isExternal": false},
-      {"id": 35, "title": "BTM", "language": "it", "codec": "hdmv_pgs_subtitle", "kind": "picture", "isDefault": false, "isForced": false, "isHearingImpaired": false, "isExternal": false},
-      {"id": 36, "title": "BTM", "language": "ja", "codec": "hdmv_pgs_subtitle", "kind": "picture", "isDefault": false, "isForced": false, "isHearingImpaired": false, "isExternal": false},
-      {"id": 37, "title": "BTM", "language": "ko", "codec": "hdmv_pgs_subtitle", "kind": "picture", "isDefault": false, "isForced": false, "isHearingImpaired": false, "isExternal": false},
-      {"id": 38, "title": "BTM", "language": "lv", "codec": "hdmv_pgs_subtitle", "kind": "picture", "isDefault": false, "isForced": false, "isHearingImpaired": false, "isExternal": false},
-      {"id": 39, "title": "BTM", "language": "lt", "codec": "hdmv_pgs_subtitle", "kind": "picture", "isDefault": false, "isForced": false, "isHearingImpaired": false, "isExternal": false},
-      {"id": 40, "title": "BTM", "language": "ms", "codec": "hdmv_pgs_subtitle", "kind": "picture", "isDefault": false, "isForced": false, "isHearingImpaired": false, "isExternal": false},
-      {"id": 41, "title": "BTM", "language": "no", "codec": "hdmv_pgs_subtitle", "kind": "picture", "isDefault": false, "isForced": false, "isHearingImpaired": false, "isExternal": false},
-      {"id": 42, "title": "BTM", "language": "pl", "codec": "hdmv_pgs_subtitle", "kind": "picture", "isDefault": false, "isForced": false, "isHearingImpaired": false, "isExternal": false},
-      {"id": 43, "title": "BTM", "language": "ro", "codec": "hdmv_pgs_subtitle", "kind": "picture", "isDefault": false, "isForced": false, "isHearingImpaired": false, "isExternal": false},
-      {"id": 44, "title": "BTM", "language": "ru", "codec": "hdmv_pgs_subtitle", "kind": "picture", "isDefault": false, "isForced": false, "isHearingImpaired": false, "isExternal": false},
-      {"id": 45, "title": "BTM", "language": "sr", "codec": "hdmv_pgs_subtitle", "kind": "picture", "isDefault": false, "isForced": false, "isHearingImpaired": false, "isExternal": false},
-      {"id": 46, "title": "BTM", "language": "sk", "codec": "hdmv_pgs_subtitle", "kind": "picture", "isDefault": false, "isForced": false, "isHearingImpaired": false, "isExternal": false},
-      {"id": 47, "title": "BTM", "language": "sl", "codec": "hdmv_pgs_subtitle", "kind": "picture", "isDefault": false, "isForced": false, "isHearingImpaired": false, "isExternal": false},
-      {"id": 48, "title": "BTM", "language": "sv", "codec": "hdmv_pgs_subtitle", "kind": "picture", "isDefault": false, "isForced": false, "isHearingImpaired": false, "isExternal": false},
-      {"id": 49, "title": "BTM", "language": "th", "codec": "hdmv_pgs_subtitle", "kind": "picture", "isDefault": false, "isForced": false, "isHearingImpaired": false, "isExternal": false},
-      {"id": 50, "title": "BTM", "language": "tr", "codec": "hdmv_pgs_subtitle", "kind": "picture", "isDefault": false, "isForced": false, "isHearingImpaired": false, "isExternal": false},
-      {"id": 51, "title": "BTM", "language": "uk", "codec": "hdmv_pgs_subtitle", "kind": "picture", "isDefault": false, "isForced": false, "isHearingImpaired": false, "isExternal": false},
-      {"id": 52, "title": "BTM", "language": "zh", "codec": "hdmv_pgs_subtitle", "kind": "picture", "isDefault": false, "isForced": false, "isHearingImpaired": false, "isExternal": false},
-      {"id": 53, "title": "BTM SIMP", "language": "zh", "codec": "hdmv_pgs_subtitle", "kind": "picture", "isDefault": false, "isForced": false, "isHearingImpaired": false, "isExternal": false},
-      {"id": 54, "title": "BTM TRAD", "language": "zh", "codec": "hdmv_pgs_subtitle", "kind": "picture", "isDefault": false, "isForced": false, "isHearingImpaired": false, "isExternal": false}
+      {"id": 14, "title": "GRP FRC", "language": "en", "codec": "hdmv_pgs_subtitle", "kind": "picture", "isDefault": false, "isForced": false, "isHearingImpaired": false, "isExternal": false},
+      {"id": 15, "title": "GRP", "language": "en", "codec": "hdmv_pgs_subtitle", "kind": "picture", "isDefault": false, "isForced": false, "isHearingImpaired": false, "isExternal": false},
+      {"id": 16, "title": "GRP SDH", "language": "en", "codec": "hdmv_pgs_subtitle", "kind": "picture", "isDefault": false, "isForced": false, "isHearingImpaired": true, "isExternal": false},
+      {"id": 17, "title": "GRP LA", "language": "es", "codec": "hdmv_pgs_subtitle", "kind": "picture", "isDefault": false, "isForced": false, "isHearingImpaired": false, "isExternal": false},
+      {"id": 18, "title": "GRP ES", "language": "es", "codec": "hdmv_pgs_subtitle", "kind": "picture", "isDefault": false, "isForced": false, "isHearingImpaired": false, "isExternal": false},
+      {"id": 19, "title": "GRP BR", "language": "pt", "codec": "hdmv_pgs_subtitle", "kind": "picture", "isDefault": false, "isForced": false, "isHearingImpaired": false, "isExternal": false},
+      {"id": 20, "title": "GRP PT", "language": "pt", "codec": "hdmv_pgs_subtitle", "kind": "picture", "isDefault": false, "isForced": false, "isHearingImpaired": false, "isExternal": false},
+      {"id": 21, "title": "GRP", "language": "ar", "codec": "hdmv_pgs_subtitle", "kind": "picture", "isDefault": false, "isForced": false, "isHearingImpaired": false, "isExternal": false},
+      {"id": 22, "title": "GRP", "language": "bg", "codec": "hdmv_pgs_subtitle", "kind": "picture", "isDefault": false, "isForced": false, "isHearingImpaired": false, "isExternal": false},
+      {"id": 23, "title": "GRP", "language": "hr", "codec": "hdmv_pgs_subtitle", "kind": "picture", "isDefault": false, "isForced": false, "isHearingImpaired": false, "isExternal": false},
+      {"id": 24, "title": "GRP", "language": "cs", "codec": "hdmv_pgs_subtitle", "kind": "picture", "isDefault": false, "isForced": false, "isHearingImpaired": false, "isExternal": false},
+      {"id": 25, "title": "GRP", "language": "da", "codec": "hdmv_pgs_subtitle", "kind": "picture", "isDefault": false, "isForced": false, "isHearingImpaired": false, "isExternal": false},
+      {"id": 26, "title": "GRP", "language": "nl", "codec": "hdmv_pgs_subtitle", "kind": "picture", "isDefault": false, "isForced": false, "isHearingImpaired": false, "isExternal": false},
+      {"id": 27, "title": "GRP", "language": "et", "codec": "hdmv_pgs_subtitle", "kind": "picture", "isDefault": false, "isForced": false, "isHearingImpaired": false, "isExternal": false},
+      {"id": 28, "title": "GRP", "language": "fi", "codec": "hdmv_pgs_subtitle", "kind": "picture", "isDefault": false, "isForced": false, "isHearingImpaired": false, "isExternal": false},
+      {"id": 29, "title": "GRP", "language": "fr", "codec": "hdmv_pgs_subtitle", "kind": "picture", "isDefault": false, "isForced": false, "isHearingImpaired": false, "isExternal": false},
+      {"id": 30, "title": "GRP", "language": "de", "codec": "hdmv_pgs_subtitle", "kind": "picture", "isDefault": false, "isForced": false, "isHearingImpaired": false, "isExternal": false},
+      {"id": 31, "title": "GRP", "language": "el", "codec": "hdmv_pgs_subtitle", "kind": "picture", "isDefault": false, "isForced": false, "isHearingImpaired": false, "isExternal": false},
+      {"id": 32, "title": "GRP", "language": "hu", "codec": "hdmv_pgs_subtitle", "kind": "picture", "isDefault": false, "isForced": false, "isHearingImpaired": false, "isExternal": false},
+      {"id": 33, "title": "GRP", "language": "is", "codec": "hdmv_pgs_subtitle", "kind": "picture", "isDefault": false, "isForced": false, "isHearingImpaired": false, "isExternal": false},
+      {"id": 34, "title": "GRP", "language": "id", "codec": "hdmv_pgs_subtitle", "kind": "picture", "isDefault": false, "isForced": false, "isHearingImpaired": false, "isExternal": false},
+      {"id": 35, "title": "GRP", "language": "it", "codec": "hdmv_pgs_subtitle", "kind": "picture", "isDefault": false, "isForced": false, "isHearingImpaired": false, "isExternal": false},
+      {"id": 36, "title": "GRP", "language": "ja", "codec": "hdmv_pgs_subtitle", "kind": "picture", "isDefault": false, "isForced": false, "isHearingImpaired": false, "isExternal": false},
+      {"id": 37, "title": "GRP", "language": "ko", "codec": "hdmv_pgs_subtitle", "kind": "picture", "isDefault": false, "isForced": false, "isHearingImpaired": false, "isExternal": false},
+      {"id": 38, "title": "GRP", "language": "lv", "codec": "hdmv_pgs_subtitle", "kind": "picture", "isDefault": false, "isForced": false, "isHearingImpaired": false, "isExternal": false},
+      {"id": 39, "title": "GRP", "language": "lt", "codec": "hdmv_pgs_subtitle", "kind": "picture", "isDefault": false, "isForced": false, "isHearingImpaired": false, "isExternal": false},
+      {"id": 40, "title": "GRP", "language": "ms", "codec": "hdmv_pgs_subtitle", "kind": "picture", "isDefault": false, "isForced": false, "isHearingImpaired": false, "isExternal": false},
+      {"id": 41, "title": "GRP", "language": "no", "codec": "hdmv_pgs_subtitle", "kind": "picture", "isDefault": false, "isForced": false, "isHearingImpaired": false, "isExternal": false},
+      {"id": 42, "title": "GRP", "language": "pl", "codec": "hdmv_pgs_subtitle", "kind": "picture", "isDefault": false, "isForced": false, "isHearingImpaired": false, "isExternal": false},
+      {"id": 43, "title": "GRP", "language": "ro", "codec": "hdmv_pgs_subtitle", "kind": "picture", "isDefault": false, "isForced": false, "isHearingImpaired": false, "isExternal": false},
+      {"id": 44, "title": "GRP", "language": "ru", "codec": "hdmv_pgs_subtitle", "kind": "picture", "isDefault": false, "isForced": false, "isHearingImpaired": false, "isExternal": false},
+      {"id": 45, "title": "GRP", "language": "sr", "codec": "hdmv_pgs_subtitle", "kind": "picture", "isDefault": false, "isForced": false, "isHearingImpaired": false, "isExternal": false},
+      {"id": 46, "title": "GRP", "language": "sk", "codec": "hdmv_pgs_subtitle", "kind": "picture", "isDefault": false, "isForced": false, "isHearingImpaired": false, "isExternal": false},
+      {"id": 47, "title": "GRP", "language": "sl", "codec": "hdmv_pgs_subtitle", "kind": "picture", "isDefault": false, "isForced": false, "isHearingImpaired": false, "isExternal": false},
+      {"id": 48, "title": "GRP", "language": "sv", "codec": "hdmv_pgs_subtitle", "kind": "picture", "isDefault": false, "isForced": false, "isHearingImpaired": false, "isExternal": false},
+      {"id": 49, "title": "GRP", "language": "th", "codec": "hdmv_pgs_subtitle", "kind": "picture", "isDefault": false, "isForced": false, "isHearingImpaired": false, "isExternal": false},
+      {"id": 50, "title": "GRP", "language": "tr", "codec": "hdmv_pgs_subtitle", "kind": "picture", "isDefault": false, "isForced": false, "isHearingImpaired": false, "isExternal": false},
+      {"id": 51, "title": "GRP", "language": "uk", "codec": "hdmv_pgs_subtitle", "kind": "picture", "isDefault": false, "isForced": false, "isHearingImpaired": false, "isExternal": false},
+      {"id": 52, "title": "GRP", "language": "zh", "codec": "hdmv_pgs_subtitle", "kind": "picture", "isDefault": false, "isForced": false, "isHearingImpaired": false, "isExternal": false},
+      {"id": 53, "title": "GRP SIMP", "language": "zh", "codec": "hdmv_pgs_subtitle", "kind": "picture", "isDefault": false, "isForced": false, "isHearingImpaired": false, "isExternal": false},
+      {"id": 54, "title": "GRP TRAD", "language": "zh", "codec": "hdmv_pgs_subtitle", "kind": "picture", "isDefault": false, "isForced": false, "isHearingImpaired": false, "isExternal": false}
     ]}
   },
   {
-   "names": ["WandaVision.S01E01.2160p.WEB-DL.DDP5.1.Atmos.HDR.x265-TOMMY.mkv", "WandaVision.S01E02.2160p.WEB-DL.DDP5.1.Atmos.HDR.x265-TOMMY.mkv"],
+   "names": ["MaraVision.S01E01.2160p.WEB-DL.DDP5.1.Atmos.HDR.x265-GRP.mkv", "MaraVision.S01E02.2160p.WEB-DL.DDP5.1.Atmos.HDR.x265-GRP.mkv"],
    "probe": {"duration": 1596.032, "picture": {"width": 3840, "height": 2160, "frameRate": 23.976, "bitDepth": 10, "codec": "hevc", "source": "hdr10", "dolbyVisionProfile": null, "shown": "hdr10"}, "chapters": [],
     "audio": [
       {"id": 1, "title": "English", "language": "en", "codec": "eac3", "profile": null, "channels": 6, "objects": "atmos", "isDefault": false, "isCommentary": false, "isDescription": false}
@@ -320,7 +320,7 @@
     ]}
   },
   {
-   "names": ["WandaVision.S01E03.2160p.WEB-DL.DDP5.1.Atmos.HDR.x265-TOMMY.mkv", "WandaVision.S01E04.Episode.4.2160p.WEB-DL.DDP.5.1.HDR.x265-TOMMY.mkv", "WandaVision.S01E07.Breaking.the.Fourth.Wall.HDR.2160p.WEB-DL.DDP.5.1.x265-TOMMY.mkv", "WandaVision.S01E08.HDR.2160p.WEB-DL.DDP.5.1.x265-TOMMY.mkv"],
+   "names": ["MaraVision.S01E03.2160p.WEB-DL.DDP5.1.Atmos.HDR.x265-GRP.mkv", "MaraVision.S01E04.Episode.4.2160p.WEB-DL.DDP.5.1.HDR.x265-GRP.mkv", "MaraVision.S01E07.Behind.the.Curtain.HDR.2160p.WEB-DL.DDP.5.1.x265-GRP.mkv", "MaraVision.S01E08.HDR.2160p.WEB-DL.DDP.5.1.x265-GRP.mkv"],
    "probe": {"duration": 1797.728, "picture": {"width": 3840, "height": 2160, "frameRate": 23.976, "bitDepth": 10, "codec": "hevc", "source": "hdr10", "dolbyVisionProfile": null, "shown": "hdr10"}, "chapters": [],
     "audio": [
       {"id": 1, "title": "English", "language": "en", "codec": "eac3", "profile": null, "channels": 6, "objects": "atmos", "isDefault": true, "isCommentary": false, "isDescription": false}
@@ -343,7 +343,7 @@
     ]}
   },
   {
-   "names": ["WandaVision.S01E05.Episode.5.HDR.2160p.WEB-DL.DDP.5.1.x265-TOMMY.mkv", "WandaVision.S01E06.All-New.Halloween.Spooktacular.HDR.2160p.WEB-DL.DDP.5.1.x265-TOMMY.mkv", "WandaVision.S01E09.HDR.2160p.WEB-DL.DDP.5.1.x265-TOMMY.mkv"],
+   "names": ["MaraVision.S01E05.Episode.5.HDR.2160p.WEB-DL.DDP.5.1.x265-GRP.mkv", "MaraVision.S01E06.All-New.Harvest.Spectacular.HDR.2160p.WEB-DL.DDP.5.1.x265-GRP.mkv", "MaraVision.S01E09.HDR.2160p.WEB-DL.DDP.5.1.x265-GRP.mkv"],
    "probe": {"duration": 2289.874, "picture": {"width": 3840, "height": 2160, "frameRate": 23.976, "bitDepth": 10, "codec": "hevc", "source": "hdr10", "dolbyVisionProfile": null, "shown": "hdr10"}, "chapters": [],
     "audio": [
       {"id": 0, "title": "English", "language": "en", "codec": "eac3", "profile": null, "channels": 6, "objects": "atmos", "isDefault": true, "isCommentary": false, "isDescription": false}
